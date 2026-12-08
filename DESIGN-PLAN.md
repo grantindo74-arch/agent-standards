@@ -29,6 +29,9 @@ Keep **one** single source of truth (`AGENTS.md`) for personal global AI coding 
 - **2026-12-08 — Mission and version stage (owner)**: The mission is to standardize the owner's workflows and project organization in an agent-agnostic, industry-standard, conventional way. This repo is at **version 0 (or -1)**: a place to gather ideas, not a working system. Most planning happens in other repos, informed by two classes the owner is taking on working with AI agents. **Version 1** is the launch: standard `AGENTS.md` files and `SKILL.md` skills rolled out across all the owner's workspaces. Until then, no sync script runs on any machine except the desktop, where it has already run.
 - **2026-12-08 — v0 Inbox/Roadmap & 4 Architectural Principles (owner)**: Kept planning in `DESIGN-PLAN.md` (with a v0 Idea Inbox & Roadmap section below) instead of splitting into a separate roadmap file. Agreed on four industry-standard principles for v1: (1) `AGENTS.md` open standard with `@AGENTS.md` in project `CLAUDE.md` files, (2) `SKILL.md` (singular) open Agent Skills standard, (3) **progressive disclosure** (lean `AGENTS.md`, detailed procedures in on-demand `SKILL.md` files), and (4) separating the portable core from tool-specific adapters.
 - **2026-12-08 — Multi-Account Git/GitHub Direction (owner)**: Created public-safe spec [specs/github-multi-account.md](specs/github-multi-account.md). Approved **Option C** in principle (folder-based `includeIf` + per-account SSH keys + fail-closed default for Git, plus a slim cross-platform `gh`-only helper for GitHub CLI commands), deferred to v1. Confirmed the DigitalOcean Linux VM needs **both** GitHub accounts (personal and brand).
+- **2026-12-08 — Pan-agent skills (owner)**: Skills are written for every agent, not for one tool. The shared
+  `SKILL.md` uses only fields from the open Agent Skills spec and no single agent's tool names; anything
+  tool-specific goes in an adapter (principle 4). Rule and evidence: v0 Idea Inbox, section 3b.
 
 ### Open questions (from the 2026-12-08 grill, run in Claude Code on the laptop)
 1. If public: which account owns it? The owner's rule from the same day says public projects go on the brand account, private on the personal one; `claude-global` is already a public repo on the personal account.
@@ -45,6 +48,29 @@ Keep **one** single source of truth (`AGENTS.md`) for personal global AI coding 
 
 ### v0 Idea Inbox *(Notes from AI Agent Classes & Experiments)*
 - **Session Wrap-Up skill (`SKILL.md`):** Standardize how every work session ends across all tools/workspaces—at minimum updating `HANDOFF.md` (what's done, current state, exact next steps), checking uncommitted changes, and prompting before any commit/push. *(Added 2026-12-08)*
+- **Pan-agent `SKILL.md` rule (owner decision, 2026-12-08):** write skills for every agent, not for Claude Code.
+  *Why:* a vetting check of Matt Pocock's skills (AI Hero class) found 31 of 38 use `disable-model-invocation`,
+  a Claude Code-only field, and 16 tell the agent to use Claude's "Skill tool". *(Added 2026-12-08)*
+  - **Frontmatter: open-spec fields only** ([spec](https://agentskills.io/specification)). Required: `name`
+    (1-64 characters; lowercase letters, digits and single hyphens; must match the folder name) and `description`
+    (1-1024 characters; what the skill does *and* when to use it). Optional: `license`, `compatibility`,
+    `metadata`, `allowed-tools` (experimental). The spec doesn't say what agents do with other fields.
+  - **Body: plain instructions, no one agent's tool names.** Write "run this command" or "read this file", not
+    "use the Bash tool" or "use the Skill tool". Point to `AGENTS.md`, not `CLAUDE.md`.
+  - **Size (spec):** `SKILL.md` under 500 lines; detail in `references/`, code in `scripts/`; file links
+    relative and one level deep.
+  - **"Only when I ask" skills:** the open spec has no field for this. Say it in the `description` (every
+    agent reads that), and set each tool's own switch in its adapter (Claude Code: `disable-model-invocation`;
+    Codex: an optional `agents/openai.yaml`, per OpenAI's docs).
+  - **Folder:** Codex and Antigravity both read project skills from `.agents/skills/<name>/`
+    ([Codex](https://developers.openai.com/codex/skills), [Antigravity](https://antigravity.google/docs/skills));
+    Claude Code's docs list `.claude/skills/` ([docs](https://code.claude.com/docs/en/skills)). Open for v1: how
+    Claude Code sees the shared `.agents/skills/` folder (link, copy, or plugin).
+  - **Borrowing a skill:** check it for agent-specific fields and tool names first; strip them or move them
+    to an adapter.
+  - **Test:** run the spec's validator (`skills-ref validate ./<skill>`,
+    [skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref)) and try each skill in at
+    least two agents before it joins the library.
 - *(Drop additional class takeaways, links, and rough ideas here as you learn.)*
 
 ### Staged Path to v1
