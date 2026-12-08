@@ -9,7 +9,8 @@ Keep **one** single source of truth (`AGENTS.md`) for personal global AI coding 
 ## 2. Repo Layout
 - `AGENTS.md` — Single source of truth for global workflow rules (edit this file only).
 - `CLAUDE.md` — Lightweight pointer (`Read AGENTS.md first`).
-- `DESIGN-PLAN.md` — Architecture, decisions, risks, and pass/fail checks.
+- `DESIGN-PLAN.md` — Architecture, decisions, v0 idea inbox/roadmap, risks, and pass/fail checks.
+- `specs/` — Detailed planning specs for individual workstreams (e.g., [specs/github-multi-account.md](specs/github-multi-account.md)).
 - `HANDOFF.md` — Current sync status across machines.
 - `README.md` — Plain-English instructions for editing and syncing on Windows and Linux.
 - `sync-windows.ps1` — Copies `AGENTS.md` to Windows Antigravity and Claude Code global rule paths and verifies SHA-256 hashes.
@@ -25,13 +26,42 @@ Keep **one** single source of truth (`AGENTS.md`) for personal global AI coding 
 - **2026-12-08 — Planning stage (owner)**: This repo is the planning space for the global rules, worked on by several agents (Antigravity, Claude). It is not live yet. On the laptop (and the droplet and cloud sessions) the live setup is still the separate `claude-global` repo: each machine's `~/.claude/CLAUDE.md` holds a pointer line `@<path>/claude-global/GLOBAL.md` plus machine-only notes, refreshed hourly. Don't run the sync scripts outside the desktop until the switch-over is planned.
 - **2026-12-08 — End goal (owner)**: Every device-level Claude file (`~/.claude/CLAUDE.md`) should simply **point to** this repo's `AGENTS.md`, because the standards and repos must be agent-agnostic and several agents must work in them the same way. `AGENTS.md` is the open, cross-tool standard ([agents.md](https://agents.md/)). This makes this repo's `AGENTS.md` the base text for the final rules, with anything newer from `claude-global`'s `GLOBAL.md` merged in.
 - **2026-12-08 — Going public (owner, in principle)**: The owner is willing to make this repo public, because cloud sessions have no GitHub login and can only download public files (the reason `claude-global` is public). Own devices can read it while private. **Made public the same day, on the personal account, at the owner's request ("make it public now and we will clean it up later").** Still to do: remove email addresses and private repo names from the files. They remain in the git history, which stays visible unless the history is rebuilt.
+- **2026-12-08 — Mission and version stage (owner)**: The mission is to standardize the owner's workflows and project organization in an agent-agnostic, industry-standard, conventional way. This repo is at **version 0 (or -1)**: a place to gather ideas, not a working system. Most planning happens in other repos, informed by two classes the owner is taking on working with AI agents. **Version 1** is the launch: standard `AGENTS.md` files and `SKILL.md` skills rolled out across all the owner's workspaces. Until then, no sync script runs on any machine except the desktop, where it has already run.
+- **2026-12-08 — v0 Inbox/Roadmap & 4 Architectural Principles (owner)**: Kept planning in `DESIGN-PLAN.md` (with a v0 Idea Inbox & Roadmap section below) instead of splitting into a separate roadmap file. Agreed on four industry-standard principles for v1: (1) `AGENTS.md` open standard with `@AGENTS.md` in project `CLAUDE.md` files, (2) `SKILL.md` (singular) open Agent Skills standard, (3) **progressive disclosure** (lean `AGENTS.md`, detailed procedures in on-demand `SKILL.md` files), and (4) separating the portable core from tool-specific adapters.
+- **2026-12-08 — Multi-Account Git/GitHub Direction (owner)**: Created public-safe spec [specs/github-multi-account.md](specs/github-multi-account.md). Approved **Option C** in principle (folder-based `includeIf` + per-account SSH keys + fail-closed default for Git, plus a slim cross-platform `gh`-only helper for GitHub CLI commands), deferred to v1. Confirmed the DigitalOcean Linux VM needs **both** GitHub accounts (personal and brand).
 
 ### Open questions (from the 2026-12-08 grill, run in Claude Code on the laptop)
 1. If public: which account owns it? The owner's rule from the same day says public projects go on the brand account, private on the personal one; `claude-global` is already a public repo on the personal account.
 2. Sync design: on Claude machines, add a pointer line to `~/.claude/CLAUDE.md` (the tested `claude-global` pattern, which keeps machine notes) instead of copying over the whole file? For Antigravity, copying into `~/.gemini/config/AGENTS.md` stays (an official Antigravity global-rules location).
-3. Project-level `CLAUDE.md`: the import line `@AGENTS.md` (loaded automatically by Claude Code) instead of the request "Read AGENTS.md first"?
-4. Cloud sessions: confirm they fetch the rules from a public raw URL, and plan the move from `claude-global`.
-5. Two-account friction: directory-based git config (`includeIf`) vs the laptop's `gh-use` helper.
+3. ~~Project-level `CLAUDE.md`: the import line `@AGENTS.md` (loaded automatically by Claude Code) instead of the request "Read AGENTS.md first"?~~ **Decided (2026-12-08): Yes, `@AGENTS.md` wins.**
+4. Cloud sessions: confirm they fetch the rules from a public raw URL, and plan the move from `claude-global`. *(Confirmed 2026-12-08 by reading `claude-global/cloud-hook/.claude/hooks/load-global.sh` — uses `curl` against `raw.githubusercontent.com` when `CLAUDE_CODE_REMOTE=true`.)*
+5. ~~Two-account friction: directory-based git config (`includeIf`) vs the laptop's `gh-use` helper.~~ **Decided (2026-12-08): Option C hybrid approved in principle (deferred to v1); see [specs/github-multi-account.md](specs/github-multi-account.md).**
+
+---
+
+## 3b. v0 Idea Inbox & Roadmap to v1
+
+> **Public-Repo Rule:** Keep all notes added here impersonal—no personal email addresses, tokens, private repo names, or family/personal details.
+
+### v0 Idea Inbox *(Notes from AI Agent Classes & Experiments)*
+- **Session Wrap-Up skill (`SKILL.md`):** Standardize how every work session ends across all tools/workspaces—at minimum updating `HANDOFF.md` (what's done, current state, exact next steps), checking uncommitted changes, and prompting before any commit/push. *(Added 2026-12-08)*
+- *(Drop additional class takeaways, links, and rough ideas here as you learn.)*
+
+### Staged Path to v1
+- **Phase 0 — Learn & Collect *(Current)***:
+  - [x] Establish planning-only stage (no syncing outside Desktop) and inspect live `claude-global` setup.
+  - [x] Lock in the 4 architectural principles (`AGENTS.md` + `@AGENTS.md`, `SKILL.md`, progressive disclosure, core vs. tool adapters).
+  - [x] Draft multi-account Git/GitHub spec ([specs/github-multi-account.md](specs/github-multi-account.md)) and approve **Option C** in principle (deferred to v1; VM needs both accounts).
+  - [ ] Gather takeaways from the two AI-agent classes into the inbox above.
+- **Phase 0.5 — Finalize Specs & Pre-Launch Cleanup**:
+  - [ ] Separate repo-local `AGENTS.md` from distributed global `AGENTS.md` + `skills/` + `templates/` + `adapters/`.
+  - [ ] Scrub emails and private repo names from files (and rebuild/clean git history before v1 launch).
+  - [ ] Confirm final GitHub account owner for the public `agent-standards` repo.
+  - [ ] Spec the `claude-global` -> `agent-standards` cutover (preserving `~/.claude/CLAUDE.md` machine-only notes, hourly pulls, cloud `SessionStart` hook, web-chat summary, and shared-laptop safety).
+  - [ ] Spec project starter templates (`AGENTS.md`, `@AGENTS.md` `CLAUDE.md`, `DESIGN-PLAN.md`, `HANDOFF.md`) and workspace folder conventions.
+- **Phase 1.0 — Launch Across All Workspaces**:
+  - [ ] Roll out multi-account Git/GitHub **Option C** across Windows Desktop, Windows Laptop, and DigitalOcean VM ([specs/github-multi-account.md](specs/github-multi-account.md)).
+  - [ ] Cut over global `AGENTS.md` + portable `SKILL.md` library across Desktop, Laptop, VM, cloud sessions, and web chat, then retire `claude-global`.
 
 ## 4. Tools & Costs
 - Git, GitHub CLI (`gh`), PowerShell (`sync-windows.ps1`), Bash (`sync-linux.sh`) — **\$0**.
