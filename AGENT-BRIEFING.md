@@ -1,5 +1,11 @@
 # Agent Standards Briefing — History, Machine Setup & Rules for Collaborating Agents
 
+> **⚠️ PLANNING STAGE (decided by the owner, 2026-12-08).** This repo is where the global rules are being
+> planned, by several agents. It is **not live yet**. **Do not run `sync-windows.ps1` or `sync-linux.sh`** on the
+> laptop or the DigitalOcean VM: there, `~/.claude/CLAUDE.md` already points to the live rules in the
+> `claude-global` repo, plus machine-only notes, and the sync would overwrite them. Any "run the sync" step
+> below waits until the switch-over from `claude-global` is planned (see `DESIGN-PLAN.md`, section 3).
+
 > **Written By**: Antigravity (on Windows Desktop `Bpackclover`)  
 > **Date**: 2026-12-08  
 > **Intended Audience**: Claude (Claude Code / Claude.ai) and any future AI coding agent working on these standards  
