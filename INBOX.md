@@ -38,12 +38,14 @@ they've been reviewed.
   that differs only in capitals.
 - **Why it might matter:** Prevents duplicate files like `HANDOFF.md` / `handoff.md`, which collide on Windows.
 
-### 2026-12-09: Should every repo have an INBOX.md?
-- **From:** Claude chat (claude.ai)
-- **Idea:** Make `INBOX.md` part of the starter templates, so every repo has one. Open question:
-  should ideas for `agent-standards` that come up in other repos be (a) written straight to this
-  repo's `INBOX.md` through a global routing rule ("ideas about how agents work go to
-  agent-standards/INBOX.md"), or (b) written to the local repo's `INBOX.md` and collected later?
-  Option (a) keeps related ideas in one place; option (b) works offline, but the ideas end up scattered.
-- **Why it might matter:** Sessions focused on other work could capture ideas without touching that
-  repo's `DESIGN-PLAN.md` or `HANDOFF.md`, and without losing the idea.
+### 2026-12-09: An INBOX.md in every repo, plus a central inbox for agent ideas
+- **From:** Claude chat (claude.ai). The owner agreed with this direction on 2026-12-09.
+- **Idea:** Use inboxes at two levels:
+  1. **Every repo gets its own `INBOX.md`** (added to the starter templates) for ideas about *that*
+     project, so a session focused on other work can capture them without touching that repo's
+     `DESIGN-PLAN.md` or `HANDOFF.md`.
+  2. **Ideas about how agents work go straight to this repo's `INBOX.md`**, through one line in the
+     global rules (e.g. "ideas about agent standards go to agent-standards/INBOX.md"), so they don't
+     get scattered across many repos.
+- **Why it might matter:** Ideas get captured wherever they come up, without disturbing focused
+  work, and each idea lands in the one place where it will be reviewed.
