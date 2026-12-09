@@ -49,3 +49,14 @@ they've been reviewed.
      get scattered across many repos.
 - **Why it might matter:** Ideas get captured wherever they come up, without disturbing focused
   work, and each idea lands in the one place where it will be reviewed.
+
+### 2026-12-09: Incognito chats as a private drafting room
+- **From:** Claude chat (claude.ai). The owner agreed with this approach on 2026-12-09.
+- **Idea:** Use Claude incognito chats (not saved to history or memory) for raw, sensitive thinking.
+  When an idea is worth keeping, have the incognito chat write a ready-to-paste prompt that is
+  **already scrubbed** of personal details and **names its destination** (e.g. "add this to the
+  bottom of agent-standards/INBOX.md using its entry format"). Paste that prompt into a regular
+  session that can reach GitHub (incognito chats can't run code or push). Optionally turn memory
+  off in that session from the "+" menu.
+- **Why it might matter:** Applies Privacy by Design's data minimization: sensitive context stays out of
+  chat history, memory and repos, and only the cleaned-up idea is kept.
