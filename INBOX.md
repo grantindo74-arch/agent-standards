@@ -37,3 +37,13 @@ they've been reviewed.
   means `DESIGN-PLAN.md`), and lowercase-kebab-case for everything else. Never create a second file
   that differs only in capitals.
 - **Why it might matter:** Prevents duplicate files like `HANDOFF.md` / `handoff.md`, which collide on Windows.
+
+### 2026-12-09: Should every repo have an INBOX.md?
+- **From:** Claude chat (claude.ai)
+- **Idea:** Make `INBOX.md` part of the starter templates, so every repo has one. Open question:
+  should ideas for `agent-standards` that come up in other repos be (a) written straight to this
+  repo's `INBOX.md` through a global routing rule ("ideas about how agents work go to
+  agent-standards/INBOX.md"), or (b) written to the local repo's `INBOX.md` and collected later?
+  Option (a) keeps related ideas in one place; option (b) works offline, but the ideas end up scattered.
+- **Why it might matter:** Sessions focused on other work could capture ideas without touching that
+  repo's `DESIGN-PLAN.md` or `HANDOFF.md`, and without losing the idea.
