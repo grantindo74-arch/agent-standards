@@ -8,7 +8,7 @@
 
 ## Last Updated
 - **Date**: 2026-12-12
-- **Tool**: Antigravity, on the Laptop
+- **Tool**: Claude Code, on the Laptop
 
 ## Stage (owner, 2026-12-08)
 **Version 0 / -1: idea-gathering only.** Most planning happens in other repos, informed by two classes the owner is
@@ -21,11 +21,12 @@ workspaces. Dated decisions are in `DESIGN-PLAN.md` section 3; the v0 Idea Inbox
   - **Windows Desktop**: cloned and synced via `sync-windows.ps1` (2026-12-08, before the planning-stage decision).
   - **Laptop**: cloned, **not synced** (on purpose).
   - **DigitalOcean Linux VM**: not cloned, not synced.
-- **Synced to GitHub (`origin/main`)**: Dec 8–9 commits (including `INBOX.md` and skill pipeline setup) rebased and pushed cleanly (`7b32aa9`), and today's `wrap-up-session` spec + build + adapter are being committed and pushed (`2026-12-12`).
+- **Synced to GitHub (`origin/main`)**: Dec 8–9 commits rebased and pushed (`7b32aa9`); the `wrap-up-session` spec + build + adapter are pushed (`2b59b7e`, checked against `origin/main` on 2026-12-12).
 - **`wrap-up-session` Stage 4 status (tested vs. untested):**
-  - **Built:** `specs/skills/wrap-up-session.md`, `skills/wrap-up-session/SKILL.md` (126 lines, open-spec frontmatter only), `adapters/claude-code/wrap-up-session.yaml` (`disable-model-invocation: true`), and `adapters/README.md`.
-  - **Tested:** Offline Python check against open Agent Skills spec + pan-agent/privacy rules passed (`0 errors`). Confirmed Python 3.12 and `uvx` are installed on the Laptop (`skills-ref` not yet installed).
-  - **Untested:** Official `skills-ref validate ./skills/wrap-up-session` and behavioral Checks #2–#10 across two agents (Antigravity + Claude Code). Nothing installed to any user-level skills folder yet (Stage 5 Pilot waits on validation & tests).
+  - **Built:** `specs/skills/wrap-up-session.md`, `skills/wrap-up-session/SKILL.md` (127 lines, open-spec frontmatter only), `adapters/claude-code/wrap-up-session.yaml` (`disable-model-invocation: true`), and `adapters/README.md`.
+  - **Tested:** Offline Python check against open Agent Skills spec + pan-agent/privacy rules passed (`0 errors`). **Official validator passed (Check #1, 2026-12-12, Laptop):** `uvx --from skills-ref agentskills validate ./skills/wrap-up-session` → `Valid skill`, exit 0 (re-run after the description typo fix).
+  - **Validator gotcha (for every skill):** the package is `skills-ref` (v0.1.1, Anthropic, `anthropics/agentskills`) but its command is `agentskills`. `uvx skills-ref validate ...` fails. The correct command is now in `specs/skills/_TEMPLATE.md` and `DESIGN-PLAN.md` section 3c.
+  - **Untested:** Behavioral Checks #2–#10 across two agents (Antigravity + Claude Code). Nothing installed to any user-level skills folder yet (Stage 5 Pilot waits on these tests).
 
 ## Session Log *(rolling — last 5–10 sessions; older entries in Git history)*
 | Date | Who | What |
@@ -40,10 +41,11 @@ workspaces. Dated decisions are in `DESIGN-PLAN.md` section 3; the v0 Idea Inbox
 | 2026-12-08 | Owner + Claude Code (Laptop, night) | Owner chose this repo for general (not project-specific) skill planning and decided single skills may be **piloted** before v1. Drafted the skill pipeline plan (Idea → Grill → Spec → Build → Pilot, pilot rules, spec template, pass/fail checks) in `DESIGN-PLAN.md` section 3c. **Awaiting owner go-ahead; nothing built.** |
 | 2026-12-08 | Owner + Claude Code (Laptop, night) | Owner **approved** the pipeline. Created `skills/IDEAS.md` (idea inbox with Gate 0 public-repo check) and `specs/skills/_TEMPLATE.md`. First ideas logged: `wrap-up-session` (owner's first pick; owner set the name to `wrap-up-session`) and `github-account-check` (from the multi-account spec). |
 | 2026-12-12 | Owner + Antigravity (Laptop) | Rebased & pushed pending Dec 8 skill-pipeline commits cleanly onto Dec 9 `INBOX.md` commits. Grilled, finalized, and got owner approval for `specs/skills/wrap-up-session.md` (5 safety gates, `tested vs. untested` logging, 5–10 row rolling log, live auto-deploy pause, `gh` auto-switch, `INBOX.md`/Drive hooks). Built `skills/wrap-up-session/SKILL.md` (126 lines, offline spec/privacy checks passed) and `adapters/claude-code/wrap-up-session.yaml`. |
+| 2026-12-12 | Owner + Claude Code (Laptop) | Ran the official validator on `wrap-up-session`: passed. Found the package/command name mix-up (`skills-ref` vs. `agentskills`) and recorded the correct command in the spec template, `DESIGN-PLAN.md` 3c (open question 1 answered) and the skill's spec. Fixed a stray space in the skill's `description` ("account/ live-deploy"). |
 
 ## Next Steps
 1. **Validate & test `wrap-up-session` (finish Stage 4):**
-   - Run official `skills-ref validate ./skills/wrap-up-session` (Python 3.12 and `uvx` are installed on the Laptop).
+   - ~~Run the official validator~~ Done 2026-12-12 (passed). Re-run after any `SKILL.md` edit: `uvx --from skills-ref agentskills validate ./skills/wrap-up-session`.
    - Review and test `skills/wrap-up-session/SKILL.md` in **both Claude Code and Antigravity** against Checks #2–#10 in `specs/skills/wrap-up-session.md` (throwaway test repo, no edits to `SKILL.md`).
    - Once all checks pass, get owner approval for **Stage 5 (Pilot)** on the Laptop (copy to one tool's user-level skills folder, never touching global rules).
 2. **Review `INBOX.md`:** Review the 3 Dec 9 entries in `INBOX.md` in a focused `agent-standards` session and move accepted ideas into `DESIGN-PLAN.md` (section 3b).

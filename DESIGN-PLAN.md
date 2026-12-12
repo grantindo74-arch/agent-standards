@@ -75,9 +75,10 @@ Keep **one** single source of truth (`AGENTS.md`) for personal global AI coding 
     Claude Code sees the shared `.agents/skills/` folder (link, copy, or plugin).
   - **Borrowing a skill:** check it for agent-specific fields and tool names first; strip them or move them
     to an adapter.
-  - **Test:** run the spec's validator (`skills-ref validate ./<skill>`,
+  - **Test:** run the spec's validator (`uvx --from skills-ref agentskills validate ./skills/<name>`,
     [skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref)) and try each skill in at
-    least two agents before it joins the library.
+    least two agents before it joins the library. *2026-12-12:* the package is `skills-ref` but its command
+    is `agentskills`; `uvx skills-ref validate` fails. Publisher checked: Anthropic (`anthropics/agentskills`).
 - *(Drop additional class takeaways, links, and rough ideas here as you learn.)*
 
 ### Staged Path to v1
@@ -158,14 +159,17 @@ Each skill's spec carries a **Status** line: `idea → grilled → spec'd → bu
 
 ### Pass/fail checks for the pipeline itself
 1. **End to end:** one skill (first candidate: `wrap-up-session`) goes from idea to pilot, with its spec, grill decisions and pilot log filled in.
-2. **Validator:** `skills-ref validate ./skills/<name>` reports no errors.
+2. **Validator:** `uvx --from skills-ref agentskills validate ./skills/<name>` reports no errors (package `skills-ref`, command `agentskills`).
 3. **Two agents:** the same `SKILL.md` works in at least two agents (e.g., Claude Code and Antigravity) with no edits.
 4. **Rollback works:** after deleting the pilot copy, a new session no longer lists the skill.
 5. **Global rules untouched:** `~/.claude/CLAUDE.md` and `~/.gemini/config/AGENTS.md` are byte-for-byte the same before and after the pilot (compare SHA-256 hashes).
 6. **Privacy:** nothing personal or project-private appears in `skills/`, `specs/skills/` or the commit metadata.
 
 ### Open questions
-1. Which agents can run `skills-ref` (it needs Python)? Install it where, and is a one-time install OK?
+1. ~~Which agents can run `skills-ref` (it needs Python)? Install it where, and is a one-time install OK?~~
+   **Answered 2026-12-12 (Laptop):** no install needed. Any agent with a shell, Python and `uv` can run
+   `uvx --from skills-ref agentskills validate ./skills/<name>`; `uvx` uses a throwaway environment.
+   Still to check on the Desktop and the VM.
 2. User-level skill folders for Antigravity and Codex (to verify from their docs).
 3. How the v1 launch will turn piloted copies into the shared library (link, copy, or plugin), alongside the existing open question on how Claude Code reads `.agents/skills/`.
 

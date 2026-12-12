@@ -4,7 +4,7 @@
 > **This repo is public:** nothing personal, no private repo names, no emails or tokens.
 
 ## 1. Status
-- **Status:** built *(draft built 2026-12-12; offline open-spec & privacy checks passed — awaiting `skills-ref validate` and two-agent test before Stage 5: Pilot)*
+- **Status:** built *(draft built 2026-12-12; offline open-spec & privacy checks passed; official validator passed 2026-12-12 (Check #1) — awaiting two-agent Checks #2–#10 before Stage 5: Pilot)*
 - **Created:** 2026-12-12 · **Last updated:** 2026-12-12
 
 ## 2. Problem
@@ -121,7 +121,7 @@ Plain, pan-agent instructions (no single agent's tool names):
 ## 10. Pass/Fail Checks
 Written **before** building:
 
-1. **Spec validator:** `skills-ref validate ./skills/wrap-up-session` reports zero errors (`SKILL.md` under 500 lines, open-spec frontmatter fields only, no agent-specific tool names).
+1. **Spec validator:** `uvx --from skills-ref agentskills validate ./skills/wrap-up-session` reports zero errors (`SKILL.md` under 500 lines, open-spec frontmatter fields only, no agent-specific tool names).
 2. **Two-agent portability:** The exact same `SKILL.md` runs with zero edits in at least **two agents** (Claude Code and Antigravity).
 3. **Uninitialized repo guard:** Running "wrap up" in a throwaway folder with no `HANDOFF.md` stops immediately without creating `HANDOFF.md` or committing.
 4. **Happy-path end-to-end test:** In a test repo with `HANDOFF.md`, `DESIGN-PLAN.md`, and a session change, running "wrap up" logs a dated decision, preserves an existing Session Log row in `HANDOFF.md`, appends a new row, records `tested vs. untested` when code changed, trims Session Log if over 10 rows, commits with the expected author, pushes to the remote, and leaves `git status` clean.

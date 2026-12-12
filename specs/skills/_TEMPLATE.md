@@ -44,7 +44,10 @@ Tool-specific settings (for example, "only run when asked" switches), and which 
 ## 10. Pass/Fail Checks
 Written **before** building.
 
-1. `skills-ref validate ./skills/<name>` reports no errors.
+1. `uvx --from skills-ref agentskills validate ./skills/<name>` prints `Valid skill` (exit code 0).
+   *Watch out:* the package is named `skills-ref`, but its command is `agentskills`, so
+   `uvx skills-ref validate ...` fails with "An executable named `skills-ref` is not provided".
+   Needs Python and `uv`; `uvx` runs it in a throwaway environment, so nothing is installed for good.
 2. Works with no edits in at least two agents (name them).
 3. ...
 

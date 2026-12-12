@@ -4,8 +4,9 @@ description: >-
   Wrap up a coding or planning session cleanly across any workspace: log dated
   decisions into DESIGN-PLAN.md or AGENTS.md, park loose side-ideas in INBOX.md
   if present, re-read and update HANDOFF.md (including tested vs. untested
-  status and a rolling session log), run workspace/branch/privacy/account/
-  live-deploy checks, commit intended changes, push safely (handling new
+  status and a rolling session log), run
+  workspace/branch/privacy/account/live-deploy checks, commit intended
+  changes, push safely (handling new
   branches and clean remote drift), and remind about Google Drive deliverables
   if any. Only run when the user explicitly asks to wrap up, end a session, or
   update and push handoff state—never trigger automatically on its own.
