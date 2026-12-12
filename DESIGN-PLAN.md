@@ -12,7 +12,8 @@ Keep **one** single source of truth (`AGENTS.md`) for personal global AI coding 
 - `DESIGN-PLAN.md` — Architecture, decisions, v0 idea inbox/roadmap, risks, and pass/fail checks.
 - `specs/` — Detailed planning specs for individual workstreams (e.g., [specs/github-multi-account.md](specs/github-multi-account.md)).
 - `specs/skills/` — One spec per skill, copied from [specs/skills/_TEMPLATE.md](specs/skills/_TEMPLATE.md) (pipeline: section 3c).
-- `skills/` — Skill idea inbox ([skills/IDEAS.md](skills/IDEAS.md)) and, later, built skills (`skills/<name>/SKILL.md`).
+- `skills/` — Skill idea inbox ([skills/IDEAS.md](skills/IDEAS.md)) and built pan-agent skills (`skills/<name>/SKILL.md`).
+- `adapters/` — Tool-specific skill settings kept separate from the open-spec `SKILL.md` core (e.g., [adapters/claude-code/wrap-up-session.yaml](adapters/claude-code/wrap-up-session.yaml)).
 - `HANDOFF.md` — Current sync status across machines.
 - `README.md` — Plain-English instructions for editing and syncing on Windows and Linux.
 - `sync-windows.ps1` — Copies `AGENTS.md` to Windows Antigravity and Claude Code global rule paths and verifies SHA-256 hashes.

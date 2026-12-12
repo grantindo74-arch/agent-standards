@@ -19,7 +19,7 @@ Capture ideas here quickly; polish comes later, in the grill and the spec.
 
 | Name | What it does | When you'd use it | Added | Status | Spec |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `wrap-up-session` | *(Name set by owner 2026-12-08: `wrap-up-session`.)* Owner's words: "so sessions wrap up the same way cleanly and I don't forget to update things." Ends a work session the same way in every tool: updates `HANDOFF.md` (what's done, current state, next steps), checks for uncommitted changes, and asks before any commit or push. | At the end of every work session, in any project. | 2026-12-08 | idea | — |
+| `wrap-up-session` | *(Name set by owner 2026-12-08: `wrap-up-session`.)* Owner's words: "so sessions wrap up the same way cleanly and I don't forget to update things." Ends a work session the same way in every tool: updates `HANDOFF.md`, logs dated decisions in `DESIGN-PLAN.md`/`AGENTS.md`, checks secrets/privacy/account/live-deploy, commits, and pushes (with safe remote-drift handling). | Only when asked ("wrap up", "end session", "update handoff"), in any initialized project. | 2026-12-08 | built *(pending validation & 2-agent test)* | [specs/skills/wrap-up-session.md](../specs/skills/wrap-up-session.md) |
 | `github-account-check` | Checks which GitHub account the `gh` tool is using and switches it only for `gh` commands (Git itself picks the account by folder). Pan-agent replacement for the current tool-specific switcher. | Before creating a repo, opening a PR or other `gh` commands. | 2026-12-08 | idea *(waits on the v1 Git setup)* | Related: [specs/github-multi-account.md](../specs/github-multi-account.md) (open item 3) |
 
 ## Dropped ideas

@@ -1,0 +1,12 @@
+# Claude Code frontmatter adapter for skills/wrap-up-session/SKILL.md
+#
+# Why this exists:
+# The open Agent Skills specification (agentskills.io) does not define a
+# manual-only invocation field. skills/wrap-up-session/SKILL.md stays strictly
+# pan-agent (open-spec fields only) and states "only when asked" in description.
+#
+# When piloting or deploying to Claude Code (~/.claude/skills/wrap-up-session/),
+# merge this frontmatter field into Claude Code's copied SKILL.md so Claude Code
+# enforces manual-only invocation mechanically.
+
+disable-model-invocation: true
