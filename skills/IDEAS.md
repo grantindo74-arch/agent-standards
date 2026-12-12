@@ -1,0 +1,26 @@
+# Skill Ideas Inbox
+
+Stage 1 of the skill pipeline (`DESIGN-PLAN.md`, section 3c): **Idea → Grill → Spec → Build → Pilot**.
+Capture ideas here quickly; polish comes later, in the grill and the spec.
+
+> **⚠️ This repo is public.** Before adding an idea, apply **Gate 0**:
+> - **Belongs here:** general workflow skills that would help in *any* project.
+> - **Doesn't belong here:** skills tied to one project, real people, family, private businesses or private
+>   repos. Put those in that project's own repo (`.agents/skills/<name>/`) instead.
+
+## How to add an idea
+- Add one row to the table below. A rough sentence is fine.
+- **Name:** lowercase words joined by hyphens (e.g., `wrap-up-session`). It becomes the skill's folder name, so the
+  open standard's rules apply: up to 64 characters, letters, digits and single hyphens only.
+- **Status** moves along: `idea → grilled → spec'd → built → piloting → library` (or `dropped`).
+- Once an idea is grilled, its spec lives at `specs/skills/<name>.md`; link it in the Spec column.
+
+## Ideas
+
+| Name | What it does | When you'd use it | Added | Status | Spec |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `wrap-up-session` | *(Name set by owner 2026-12-08: `wrap-up-session`.)* Owner's words: "so sessions wrap up the same way cleanly and I don't forget to update things." Ends a work session the same way in every tool: updates `HANDOFF.md` (what's done, current state, next steps), checks for uncommitted changes, and asks before any commit or push. | At the end of every work session, in any project. | 2026-12-08 | idea | — |
+| `github-account-check` | Checks which GitHub account the `gh` tool is using and switches it only for `gh` commands (Git itself picks the account by folder). Pan-agent replacement for the current tool-specific switcher. | Before creating a repo, opening a PR or other `gh` commands. | 2026-12-08 | idea *(waits on the v1 Git setup)* | Related: [specs/github-multi-account.md](../specs/github-multi-account.md) (open item 3) |
+
+## Dropped ideas
+*(Move rows here with a one-line reason, so the same idea isn't re-proposed later.)*

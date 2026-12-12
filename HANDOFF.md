@@ -33,11 +33,14 @@ workspaces. Dated decisions are in `DESIGN-PLAN.md` section 3; the v0 Idea Inbox
 | Claude Code (Laptop) | Reviewed the spec and tested its core claims in a throwaway sandbox (not the real Git config): folder-based identity, fail-closed commits, and the folder's SSH setting during `git clone` all worked on Git 2.55. |
 | Owner + Claude Code | Spec updated: added open items 5–7 (Windows must use system OpenSSH; `IdentitiesOnly=yes`; keys for background jobs/AI agents and the VM user security choice), recorded "identity by folder, not by repo owner", and added pass/fail checks 6–7 (private clone per account; GitHub email-privacy settings). |
 | Owner + Antigravity | Consolidated the v0 Idea Inbox and staged roadmap into `DESIGN-PLAN.md` (section 3b) and deleted redundant `ROADMAP.md` with owner approval; added the **Session Wrap-Up `SKILL.md`** idea to the v0 Idea Inbox; reconciled this handoff. |
+| Owner + Claude Code (Laptop, night) | Owner chose this repo for general (not project-specific) skill planning and decided single skills may be **piloted** before v1. Drafted the skill pipeline plan (Idea → Grill → Spec → Build → Pilot, pilot rules, spec template, pass/fail checks) in `DESIGN-PLAN.md` section 3c. **Awaiting owner go-ahead; nothing built.** |
+| Owner + Claude Code (Laptop, night) | Owner **approved** the pipeline. Created `skills/IDEAS.md` (idea inbox with Gate 0 public-repo check) and `specs/skills/_TEMPLATE.md`. First ideas logged: `wrap-up-session` (owner's first pick; owner set the name to `wrap-up-session`) and `github-account-check` (from the multi-account spec). |
 
 ## Next Steps
 1. **Owner:** keep learning; drop class takeaways and skill ideas into the **v0 Idea Inbox** in `DESIGN-PLAN.md` (section 3b).
-2. **Settle the spec's open items** in `specs/github-multi-account.md` (section 5, "Still Open"): folder names, noreply email, the future of `gh-use`, repo migration plan, plus items 5–7.
-3. **Before any cutover:** work through `DESIGN-PLAN.md` section 3b, Phase 0.5 (repo structure, privacy clean-up, account ownership, sync/cutover spec, templates, folder standard).
+2. **Grill `wrap-up-session`** (stage 2), then write its spec from `specs/skills/_TEMPLATE.md` (stage 3). Add new skill ideas to `skills/IDEAS.md` any time.
+3. **Settle the spec's open items** in `specs/github-multi-account.md` (section 5, "Still Open"): folder names, noreply email, the future of `gh-use`, repo migration plan, plus items 5–7.
+4. **Before any cutover:** work through `DESIGN-PLAN.md` section 3b, Phase 0.5 (repo structure, privacy clean-up, account ownership, sync/cutover spec, templates, folder standard).
 
 ## History (superseded; do not run)
 The original Antigravity handoff listed these steps. They are on hold until v1 is planned:

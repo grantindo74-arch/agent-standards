@@ -11,6 +11,8 @@ Keep **one** single source of truth (`AGENTS.md`) for personal global AI coding 
 - `CLAUDE.md` — Lightweight pointer (`Read AGENTS.md first`).
 - `DESIGN-PLAN.md` — Architecture, decisions, v0 idea inbox/roadmap, risks, and pass/fail checks.
 - `specs/` — Detailed planning specs for individual workstreams (e.g., [specs/github-multi-account.md](specs/github-multi-account.md)).
+- `specs/skills/` — One spec per skill, copied from [specs/skills/_TEMPLATE.md](specs/skills/_TEMPLATE.md) (pipeline: section 3c).
+- `skills/` — Skill idea inbox ([skills/IDEAS.md](skills/IDEAS.md)) and, later, built skills (`skills/<name>/SKILL.md`).
 - `HANDOFF.md` — Current sync status across machines.
 - `README.md` — Plain-English instructions for editing and syncing on Windows and Linux.
 - `sync-windows.ps1` — Copies `AGENTS.md` to Windows Antigravity and Claude Code global rule paths and verifies SHA-256 hashes.
@@ -32,6 +34,10 @@ Keep **one** single source of truth (`AGENTS.md`) for personal global AI coding 
 - **2026-12-08 — Pan-agent skills (owner)**: Skills are written for every agent, not for one tool. The shared
   `SKILL.md` uses only fields from the open Agent Skills spec and no single agent's tool names; anything
   tool-specific goes in an adapter (principle 4). Rule and evidence: v0 Idea Inbox, section 3b.
+- **2026-12-08 — Skill pilots allowed before v1 (owner)**: Single, finished skills may be **piloted** (installed into
+  one tool's user-level skills folder on one machine) before the v1 launch. This is separate from the "no sync"
+  rule, which protects the live global rules files (`~/.claude/CLAUDE.md`, `~/.gemini/config/AGENTS.md`); a pilot
+  never touches those. Pipeline and pilot rules: section 3c *(approved by the owner the same day)*.
 
 ### Open questions (from the 2026-12-08 grill, run in Claude Code on the laptop)
 1. If public: which account owns it? The owner's rule from the same day says public projects go on the brand account, private on the personal one; `claude-global` is already a public repo on the personal account.
@@ -47,7 +53,7 @@ Keep **one** single source of truth (`AGENTS.md`) for personal global AI coding 
 > **Public-Repo Rule:** Keep all notes added here impersonal—no personal email addresses, tokens, private repo names, or family/personal details.
 
 ### v0 Idea Inbox *(Notes from AI Agent Classes & Experiments)*
-- **Session Wrap-Up skill (`SKILL.md`):** Standardize how every work session ends across all tools/workspaces—at minimum updating `HANDOFF.md` (what's done, current state, exact next steps), checking uncommitted changes, and prompting before any commit/push. *(Added 2026-12-08)*
+- **Skill ideas now go in [skills/IDEAS.md](skills/IDEAS.md)** (pipeline: section 3c). The Session Wrap-Up idea moved there on 2026-12-08. This inbox keeps class takeaways and rules that apply to all skills.
 - **Pan-agent `SKILL.md` rule (owner decision, 2026-12-08):** write skills for every agent, not for Claude Code.
   *Why:* a vetting check of Matt Pocock's skills (AI Hero class) found 31 of 38 use `disable-model-invocation`,
   a Claude Code-only field, and 16 tell the agent to use Claude's "Skill tool". *(Added 2026-12-08)*
@@ -79,6 +85,8 @@ Keep **one** single source of truth (`AGENTS.md`) for personal global AI coding 
   - [x] Lock in the 4 architectural principles (`AGENTS.md` + `@AGENTS.md`, `SKILL.md`, progressive disclosure, core vs. tool adapters).
   - [x] Draft multi-account Git/GitHub spec ([specs/github-multi-account.md](specs/github-multi-account.md)) and approve **Option C** in principle (deferred to v1; VM needs both accounts).
   - [ ] Gather takeaways from the two AI-agent classes into the inbox above.
+  - [x] Approve the skill pipeline (section 3c) and set up `skills/IDEAS.md` and the spec template (2026-12-08).
+  - [ ] Run one skill (`wrap-up-session`, the owner's first pick) through the pipeline end to end as the first pilot.
 - **Phase 0.5 — Finalize Specs & Pre-Launch Cleanup**:
   - [ ] Separate repo-local `AGENTS.md` from distributed global `AGENTS.md` + `skills/` + `templates/` + `adapters/`.
   - [ ] Scrub emails and private repo names from files (and rebuild/clean git history before v1 launch).
@@ -88,6 +96,77 @@ Keep **one** single source of truth (`AGENTS.md`) for personal global AI coding 
 - **Phase 1.0 — Launch Across All Workspaces**:
   - [ ] Roll out multi-account Git/GitHub **Option C** across Windows Desktop, Windows Laptop, and DigitalOcean VM ([specs/github-multi-account.md](specs/github-multi-account.md)).
   - [ ] Cut over global `AGENTS.md` + portable `SKILL.md` library across Desktop, Laptop, VM, cloud sessions, and web chat, then retire `claude-global`.
+
+---
+
+## 3c. Skill Pipeline: Idea → Grill → Spec → Build → Pilot *(APPROVED by the owner, 2026-12-08)*
+
+> **Set up 2026-12-08:** `skills/IDEAS.md` (idea inbox, with the Session Wrap-Up idea moved from 3b) and
+> `specs/skills/_TEMPLATE.md` (spec template). `adapters/` is created only when a skill first needs one.
+
+### Goal
+Turn the owner's many skill ideas into tested, pan-agent `SKILL.md` skills through one repeatable path, and let
+finished skills be piloted on a real machine before v1, without touching the live global rules.
+
+### Gate 0: Does the skill belong in this repo? (public)
+- **Here:** general workflow skills that work in any project (e.g., session wrap-up, handoff writing, spec writing,
+  GitHub account check).
+- **Not here:** skills tied to one project, real people, family, private businesses or private repos. Those go
+  in that project's own repo, in its `.agents/skills/<name>/` folder. Decide this *before* writing the idea down.
+
+### Stages
+| # | Stage | Where it lives | What happens | Done when |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | **Idea** | `skills/IDEAS.md` | One line per idea: what it does, when you'd use it, date added. | It passes Gate 0. |
+| 2 | **Grill** | chat (any agent) | The agent questions the owner until the design is clear: triggers, steps, edge cases, what it must never do. | Answers recorded in the spec's Decisions. |
+| 3 | **Spec** | `specs/skills/<name>.md` | Written from the grill (template below). Pass/fail checks are written here, *before* building. | Owner approves the spec. |
+| 4 | **Build** | `skills/<name>/SKILL.md` (+ `references/`, `scripts/`) | Built to the pan-agent rule (section 3b). Tool-only settings go in `adapters/`, not in `SKILL.md`. | Validator passes; tried in at least two agents; spec's checks pass. |
+| 5 | **Pilot** | one tool's user-level skills folder, one machine | Installed by copy and used for real work. Results logged. | Owner decides: promote to the v1 library, revise (back to 3 or 4), or drop. |
+
+Each skill's spec carries a **Status** line: `idea → grilled → spec'd → built → piloting → library`.
+
+### Spec template (`specs/skills/<name>.md`)
+1. **Status** and dates.
+2. **Problem:** what goes wrong or takes too long today.
+3. **Trigger:** draft `description` (what it does *and* when to use it; say "only when asked" here if it should never start on its own).
+4. **Inputs and outputs:** what it reads, what it writes or changes.
+5. **Steps:** the outline the `SKILL.md` body will follow.
+6. **Guardrails:** what it must ask about first (costs, public actions, deletions) and must never do.
+7. **Adapters needed:** any tool-specific settings, and for which tools.
+8. **Privacy check:** confirms nothing personal ends up in this public repo.
+9. **Decisions (dated)** and **Open questions**.
+10. **Pass/fail checks:** written before building.
+11. **Pilot log:** date, machine, tool, repo commit, result.
+
+### Pilot rules
+1. **Only built skills.** A pilot needs a `built` skill (validator passed, spec checks passed).
+2. **One machine and one tool at a time**, starting with the Laptop. The DigitalOcean VM is live, so ask the owner before each pilot there.
+3. **Copy, don't link**, into the tool's **user-level** skills folder:
+   - Claude Code: `~/.claude/skills/<name>/` *(known: this folder already exists on the Laptop)*.
+   - Antigravity, Codex: user-level folders **to be verified from each tool's docs** before its first pilot.
+4. **Never overwrite.** If a folder with the same name exists, stop and ask; back it up before any replacement.
+5. **Never touch the global rules files** (`~/.claude/CLAUDE.md`, `~/.gemini/config/AGENTS.md`) or run the sync scripts.
+6. **Log every pilot** in the skill's spec (pilot log) and in `HANDOFF.md`.
+7. **Rollback:** delete the copied folder. A new session in that tool should no longer list the skill.
+
+### Planned repo additions *(created only on approval)*
+- `skills/IDEAS.md`: the skill idea inbox (replaces skill entries in the 3b inbox; class takeaways stay in 3b).
+- `skills/<name>/`: built skills.
+- `specs/skills/`: one spec per skill.
+- `adapters/<tool>/`: tool-specific settings for skills that need them (empty until needed).
+
+### Pass/fail checks for the pipeline itself
+1. **End to end:** one skill (first candidate: `wrap-up-session`) goes from idea to pilot, with its spec, grill decisions and pilot log filled in.
+2. **Validator:** `skills-ref validate ./skills/<name>` reports no errors.
+3. **Two agents:** the same `SKILL.md` works in at least two agents (e.g., Claude Code and Antigravity) with no edits.
+4. **Rollback works:** after deleting the pilot copy, a new session no longer lists the skill.
+5. **Global rules untouched:** `~/.claude/CLAUDE.md` and `~/.gemini/config/AGENTS.md` are byte-for-byte the same before and after the pilot (compare SHA-256 hashes).
+6. **Privacy:** nothing personal or project-private appears in `skills/`, `specs/skills/` or the commit metadata.
+
+### Open questions
+1. Which agents can run `skills-ref` (it needs Python)? Install it where, and is a one-time install OK?
+2. User-level skill folders for Antigravity and Codex (to verify from their docs).
+3. How the v1 launch will turn piloted copies into the shared library (link, copy, or plugin), alongside the existing open question on how Claude Code reads `.agents/skills/`.
 
 ## 4. Tools & Costs
 - Git, GitHub CLI (`gh`), PowerShell (`sync-windows.ps1`), Bash (`sync-linux.sh`) — **\$0**.
