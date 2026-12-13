@@ -7,8 +7,24 @@
 > waits until the switch-over from `claude-global` is planned (see `DESIGN-PLAN.md`, section 3b, Phase 0.5).
 
 ## Last Updated
-- **Date**: 2026-12-12
-- **Tool**: Claude Code, on the Laptop
+- **Date**: 2026-12-13
+- **Tool**: Claude Code, on the Windows Desktop
+
+## Start Here (any agent: Antigravity, Claude Code, others)
+Several agents work in this repo on several machines. Before changing anything:
+1. **Get current:** `git fetch`, then `git status`. If behind, `git pull --ff-only`. *(On 2026-12-13 the Desktop
+   clone was found 11 commits behind; everything it said was out of date.)*
+2. **Read in this order:** this file → `DESIGN-PLAN.md` (sections 3, 3b, 3c, 3d) → `INBOX.md` → `skills/IDEAS.md`.
+   `AGENT-BRIEFING.md` is background history from 2026-12-08; where it disagrees with this file, this file wins.
+3. **Check your commit email:** `git config user.email` must be the account's GitHub **noreply** address, never a
+   personal one (this repo is public). The Desktop and Laptop clones are already set.
+4. **Check the GitHub account before pushing:** `gh auth status` must show `grantindo74-arch` as active.
+5. **One agent per clone at a time.** If you take over from another agent on the same machine, make sure its work
+   is committed (`git status` clean) first. When you finish, commit, ask the owner before pushing, and add a row to
+   the Session Log below.
+6. **Do not run the sync scripts** and do not edit the global rules files (`~/.claude/CLAUDE.md`,
+   `~/.gemini/config/AGENTS.md`). Do not edit `AGENTS.md` either: it is the live rules text and changes only in the
+   planned v1 rewrite (owner decision, 2026-12-13).
 
 ## Stage (owner, 2026-12-08)
 **Version 0 / -1: idea-gathering only.** Most planning happens in other repos, informed by two classes the owner is
@@ -16,9 +32,9 @@ taking on working with AI agents. Version 1 launches standard `AGENTS.md` files 
 workspaces. Dated decisions are in `DESIGN-PLAN.md` section 3; the v0 Idea Inbox and staged path to v1 are in `DESIGN-PLAN.md` section 3b.
 
 ## Current State
-- **Repo**: `grantindo74-arch/agent-standards`, made **public** on 2026-12-08 (privacy clean-up still to do: see `DESIGN-PLAN.md`, section 3b, Phase 0.5).
+- **Repo**: `grantindo74-arch/agent-standards`, made **public** on 2026-12-08. **Files cleaned 2026-12-13** (no personal emails or private repo names; `DESIGN-PLAN.md` section 3d). Still to do before v1: the `AGENTS.md` header ("private repo") and the 2 oldest commits' author email in Git history (Phase 0.5).
 - **Clones**:
-  - **Windows Desktop**: cloned and synced via `sync-windows.ps1` (2026-12-08, before the planning-stage decision).
+  - **Windows Desktop**: cloned and synced via `sync-windows.ps1` (2026-12-08, before the planning-stage decision). Global rules files unchanged since (SHA-256 `BD3A3607…8559`, checked 2026-12-13). Claude Code loads `~/.claude/CLAUDE.md` automatically (tested 2026-12-13). Commit email set to noreply (2026-12-13). Has `uv`/`uvx` and Python 3.12, so the skill validator should run here (not yet run). No `claude-global` clone on this machine.
   - **Laptop**: cloned, **not synced** (on purpose).
   - **DigitalOcean Linux VM**: not cloned, not synced.
 - **Synced to GitHub (`origin/main`)**: Dec 8–9 commits rebased and pushed (`7b32aa9`); the `wrap-up-session` spec + build + adapter are pushed (`2b59b7e`, checked against `origin/main` on 2026-12-12).
@@ -31,8 +47,6 @@ workspaces. Dated decisions are in `DESIGN-PLAN.md` section 3; the v0 Idea Inbox
 ## Session Log *(rolling — last 5–10 sessions; older entries in Git history)*
 | Date | Who | What |
 | :--- | :--- | :--- |
-| 2026-12-08 | Claude Code (Laptop) | Read the handoff and flagged three stale points: "sync" steps vs. the planning-stage warning, "private" vs. public, "Laptop not cloned". |
-| 2026-12-08 | Owner + Claude Code | Recorded the mission and version stage (v0 / -1, v1 = launch) in `DESIGN-PLAN.md` and here. |
 | 2026-12-08 | Owner + Claude Code (Laptop, late) | Owner decided skills must be pan-agent. Added the rule, with spec evidence, to the v0 Idea Inbox and a dated decision in `DESIGN-PLAN.md` section 3. |
 | 2026-12-08 | Owner + Antigravity | Inspected `claude-global` read-only; recorded the 4 v1 architectural principles (`AGENTS.md` + `@AGENTS.md`, `SKILL.md`, progressive disclosure, portable core vs. tool adapters) and created `specs/github-multi-account.md`; owner approved **Option C** in principle (deferred to v1, VM needs both accounts). |
 | 2026-12-08 | Claude Code (Laptop) | Reviewed the spec and tested its core claims in a throwaway sandbox (not the real Git config): folder-based identity, fail-closed commits, and the folder's SSH setting during `git clone` all worked on Git 2.55. |
@@ -42,6 +56,7 @@ workspaces. Dated decisions are in `DESIGN-PLAN.md` section 3; the v0 Idea Inbox
 | 2026-12-08 | Owner + Claude Code (Laptop, night) | Owner **approved** the pipeline. Created `skills/IDEAS.md` (idea inbox with Gate 0 public-repo check) and `specs/skills/_TEMPLATE.md`. First ideas logged: `wrap-up-session` (owner's first pick; owner set the name to `wrap-up-session`) and `github-account-check` (from the multi-account spec). |
 | 2026-12-12 | Owner + Antigravity (Laptop) | Rebased & pushed pending Dec 8 skill-pipeline commits cleanly onto Dec 9 `INBOX.md` commits. Grilled, finalized, and got owner approval for `specs/skills/wrap-up-session.md` (5 safety gates, `tested vs. untested` logging, 5–10 row rolling log, live auto-deploy pause, `gh` auto-switch, `INBOX.md`/Drive hooks). Built `skills/wrap-up-session/SKILL.md` (126 lines, offline spec/privacy checks passed) and `adapters/claude-code/wrap-up-session.yaml`. |
 | 2026-12-12 | Owner + Claude Code (Laptop) | Ran the official validator on `wrap-up-session`: passed. Found the package/command name mix-up (`skills-ref` vs. `agentskills`) and recorded the correct command in the spec template, `DESIGN-PLAN.md` 3c (open question 1 answered) and the skill's spec. Fixed a stray space in the skill's `description` ("account/ live-deploy"). |
+| 2026-12-13 | Owner + Claude Code (Desktop) | Found the Desktop clone 11 commits behind; pulled. Confirmed Claude Code auto-loads the global rules. Ran the approved privacy & stale-docs cleanup (`DESIGN-PLAN.md` 3d): Desktop commit email → noreply; emails and private repo names removed from `AGENT-BRIEFING.md`; planning-stage warning added to `README.md`; "private" labels, Goal, layout, risks and check #1 fixed in `DESIGN-PLAN.md`; "Start Here" checklist added here for Antigravity and other agents. Owner decided `AGENTS.md` stays unchanged until v1. |
 
 ## Next Steps
 1. **Validate & test `wrap-up-session` (finish Stage 4):**
@@ -51,7 +66,9 @@ workspaces. Dated decisions are in `DESIGN-PLAN.md` section 3; the v0 Idea Inbox
 2. **Review `INBOX.md`:** Review the 3 Dec 9 entries in `INBOX.md` in a focused `agent-standards` session and move accepted ideas into `DESIGN-PLAN.md` (section 3b).
 3. **Owner:** keep dropping class takeaways into `DESIGN-PLAN.md` (section 3b) and new skill ideas into `skills/IDEAS.md`.
 4. **Settle the multi-account spec's open items** in `specs/github-multi-account.md` (section 5, "Still Open"): folder names, noreply email, the future of `gh-use`, repo migration plan, plus items 5–7.
-5. **Before any v1 cutover:** work through `DESIGN-PLAN.md` section 3b, Phase 0.5 (repo structure, privacy clean-up, account ownership, sync/cutover spec, templates, folder standard).
+5. **Before any v1 cutover:** work through `DESIGN-PLAN.md` section 3b, Phase 0.5 (repo structure, Git-history privacy clean-up + `AGENTS.md` header, account ownership, sync/cutover spec, templates, folder standard). *File privacy clean-up done 2026-12-13.*
+
+**Good first task for Antigravity:** the Antigravity half of step 1 (run `wrap-up-session` Checks #2–#10 in a throwaway test repo), since the skill must work in two agents and only Antigravity can test its own side.
 
 ## History (superseded; do not run)
 The original Antigravity handoff listed these steps. They are on hold until v1 is planned:

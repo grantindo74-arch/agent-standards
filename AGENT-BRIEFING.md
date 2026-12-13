@@ -9,7 +9,7 @@
 > **Written By**: Antigravity (on Windows Desktop `Bpackclover`)  
 > **Date**: 2026-12-08  
 > **Intended Audience**: Claude (Claude Code / Claude.ai) and any future AI coding agent working on these standards  
-> **Master Repo**: `https://github.com/grantindo74-arch/agent-standards` (Private) — Local clone: `C:\Users\user\code\agent-standards`
+> **Master Repo**: `https://github.com/grantindo74-arch/agent-standards` (Public since 2026-12-08) — Local clone: `C:\Users\user\code\agent-standards`
 
 ---
 
@@ -24,7 +24,7 @@ The mission is to maintain **one portable, agent-agnostic set of global workflow
 ## 2. Timeline & Decisions Made So Far
 
 ### 2026-12-06 — Standardizing `GLOBAL.md` into Global Rules v2 *(in Antigravity)*
-In the `software-development-skills` (IdeaHub) session, the builder shared an earlier Claude-focused `GLOBAL.md` and asked how to standardize it across tools and machines. We preserved all of the builder's core habits (plain-language teaching, direct/honest feedback with no glazing, `known vs. assumed` & `tested vs. untested`, dated decisions in files, and `Always Ask Me First` guardrails) and resolved **3 tool-specific tensions**:
+In a session in one of the builder's private project repos, the builder shared an earlier Claude-focused `GLOBAL.md` and asked how to standardize it across tools and machines. We preserved all of the builder's core habits (plain-language teaching, direct/honest feedback with no glazing, `known vs. assumed` & `tested vs. untested`, dated decisions in files, and `Always Ask Me First` guardrails) and resolved **3 tool-specific tensions**:
 
 1. **Tool-Specific Naming (`CLAUDE.md` vs. `AGENTS.md`)**:
    - *Before*: The old `GLOBAL.md` pointed to `CLAUDE.md` per project and a Google Drive `"Claude"` folder. That works in Claude Code, whereas Antigravity, Codex, and Cursor auto-load `AGENTS.md`.
@@ -41,10 +41,10 @@ In the `software-development-skills` (IdeaHub) session, the builder shared an ea
 We installed Global Rules v2 on `Bpackclover` at both `C:\Users\user\.gemini\config\AGENTS.md` (Antigravity) and `C:\Users\user\.claude\CLAUDE.md` (Claude Code).
 
 ### 2026-12-07 — Rollout Across Active Local Repos
-Using those global rules, the builder audited and standardized local repos under `C:\Users\user\Antigravity\` (`software-development-skills`, `dec-china-trip`, `genealogy-setup`, `operation-jungle-thunder`, and `nicks-investor-search`) with `AGENTS.md`, `CLAUDE.md` pointers, `DESIGN-PLAN.md`, and `HANDOFF.md`.
+Using those global rules, the builder audited and standardized several private local project repos with `AGENTS.md`, `CLAUDE.md` pointers, `DESIGN-PLAN.md`, and `HANDOFF.md`.
 
 ### 2026-12-08 — Centralizing into `grantindo74-arch/agent-standards`
-To stop maintaining duplicate copies by hand, we created the private `agent-standards` repo (`d6fa915`) at `C:\Users\user\code\agent-standards`:
+To stop maintaining duplicate copies by hand, we created the `agent-standards` repo (`d6fa915`; private at first, made public later the same day) at `C:\Users\user\code\agent-standards`:
 - Added two updates to `AGENTS.md`: a top sync header pointing to `grantindo74-arch/agent-standards`, and a Windows PowerShell tip (`use npm.cmd instead of npm when ExecutionPolicy blocks npm.ps1`).
 - Created **`sync-windows.ps1`**: copies `AGENTS.md` into both `~/.gemini/config/AGENTS.md` and `~/.claude/CLAUDE.md` (avoiding Windows symlinks, which often fail without Administrator privileges or Developer Mode) and verifies identical SHA-256 hashes.
 - Created **`sync-linux.sh`**: creates symlinks (`ln -sf`) by default (or copies with `--copy`) on Linux/macOS and verifies SHA-256 hashes. Configured `.gitattributes` (`*.sh text eol=lf`) so `sync-linux.sh` stays Unix-safe even when edited on Windows.
@@ -58,8 +58,8 @@ To stop maintaining duplicate copies by hand, we created the private `agent-stan
 - **Antigravity Global Rules Path** *(auto-loaded by Antigravity)*: `C:\Users\user\.gemini\config\AGENTS.md`
 - **Claude Code Global Rules Path**: `C:\Users\user\.claude\CLAUDE.md`
 - **Git Identity & Auth Nuances** *(important so you don't commit or push under the wrong account)*:
-  - Global `C:\Users\user\.gitconfig` currently has `user.name=grantbuildswithai-creator`, `user.email=grantbuildswithai@gmail.com`, and delegates GitHub credentials to `gh auth git-credential`.
-  - Inside `C:\Users\user\code\agent-standards\.git\config`, **repo-local** Git identity is set to `user.name=grantindo74-arch` and `user.email=grantindo74@gmail.com`.
+  - Global `C:\Users\user\.gitconfig` currently has `user.name=grantbuildswithai-creator`, a personal email address, and delegates GitHub credentials to `gh auth git-credential`.
+  - Inside `C:\Users\user\code\agent-standards\.git\config`, **repo-local** Git identity is set to `user.name=grantindo74-arch` and, since 2026-12-13, that account's **GitHub noreply** email address (this repo is public, so commits must never carry a personal email).
   - Both `grantbuildswithai-creator` and `grantindo74-arch` are authenticated in `gh` CLI on this PC (`gh auth status`). **Always run `gh auth switch --user grantindo74-arch` before pushing `agent-standards`**, and switch back to `grantbuildswithai-creator` when working on public/brand repos.
 
 ---
@@ -76,7 +76,7 @@ To stop maintaining duplicate copies by hand, we created the private `agent-stan
 
 ## 5. Good Next Tasks & Open Questions for Claude
 
-- **Verify Claude Code auto-loading:** Confirm Claude Code on `Bpackclover` automatically loads `C:\Users\user\.claude\CLAUDE.md` without errors.
+- ~~**Verify Claude Code auto-loading:** Confirm Claude Code on `Bpackclover` automatically loads `C:\Users\user\.claude\CLAUDE.md` without errors.~~ **Done 2026-12-13 (Claude Code, Desktop):** the file loaded into a new session automatically.
 - **Merge any missing personal rules:** Review any extra workflow notes the builder drafted in earlier Claude chats, merge approved additions into `AGENTS.md`, and re-run `sync-windows.ps1`.
 - **Roll out to Laptop & DigitalOcean VM:** Clone `grantindo74-arch/agent-standards` on both machines and run `sync-windows.ps1` / `./sync-linux.sh`.
 - **Fix 2-GitHub-account friction long-term:** Design a cleaner, permanent multi-account Git setup (for example, `includeIf` directory-based Git configs or SSH host aliases) so pushing to `grantindo74-arch` vs. `grantbuildswithai-creator` doesn't require manual `gh auth switch` every time.

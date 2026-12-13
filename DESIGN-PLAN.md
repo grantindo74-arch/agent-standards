@@ -1,10 +1,13 @@
 # `agent-standards` — Design Plan
 
-> **Date**: 2026-12-08
-> **Owner**: `grantindo74-arch` (Private)
+> **Date**: 2026-12-08 *(last updated 2026-12-13)*
+> **Owner**: `grantindo74-arch` (Public repo since 2026-12-08)
 
 ## 1. Goal
-Keep **one** single source of truth (`AGENTS.md`) for personal global AI coding agent workflow rules synced across **Windows Desktop (`Bpackclover`)**, **Laptop**, and **DigitalOcean Linux VM**, serving both **Antigravity** (`~/.gemini/config/AGENTS.md`) and **Claude Code** (`~/.claude/CLAUDE.md`) without drifting copies.
+**Now (v0, planning stage):** gather ideas and design agent-agnostic, industry-standard workflow standards
+(`AGENTS.md`, `SKILL.md` skills, templates) without touching any machine's live rules. See section 3b.
+
+**At v1 (launch):** keep **one** single source of truth (`AGENTS.md`) for personal global AI coding agent workflow rules synced across **Windows Desktop (`Bpackclover`)**, **Laptop**, and **DigitalOcean Linux VM**, serving both **Antigravity** (`~/.gemini/config/AGENTS.md`) and **Claude Code** (`~/.claude/CLAUDE.md`) without drifting copies.
 
 ## 2. Repo Layout
 - `AGENTS.md` — Single source of truth for global workflow rules (edit this file only).
@@ -14,17 +17,19 @@ Keep **one** single source of truth (`AGENTS.md`) for personal global AI coding 
 - `specs/skills/` — One spec per skill, copied from [specs/skills/_TEMPLATE.md](specs/skills/_TEMPLATE.md) (pipeline: section 3c).
 - `skills/` — Skill idea inbox ([skills/IDEAS.md](skills/IDEAS.md)) and built pan-agent skills (`skills/<name>/SKILL.md`).
 - `adapters/` — Tool-specific skill settings kept separate from the open-spec `SKILL.md` core (e.g., [adapters/claude-code/wrap-up-session.yaml](adapters/claude-code/wrap-up-session.yaml)).
-- `HANDOFF.md` — Current sync status across machines.
-- `README.md` — Plain-English instructions for editing and syncing on Windows and Linux.
-- `sync-windows.ps1` — Copies `AGENTS.md` to Windows Antigravity and Claude Code global rule paths and verifies SHA-256 hashes.
-- `sync-linux.sh` — Links (or copies with `--copy`) `AGENTS.md` on Linux/macOS and verifies SHA-256 hashes.
+- `HANDOFF.md` — Current state, session log, and next steps.
+- `INBOX.md` — Capture inbox for ideas from any session (add-only; reviewed with the owner).
+- `AGENT-BRIEFING.md` — History and collaboration rules written by Antigravity for other agents (2026-12-08).
+- `README.md` — Entry point: planning-stage warning, then the v1 sync instructions (on hold).
+- `sync-windows.ps1` *(on hold until v1)* — Copies `AGENTS.md` to Windows Antigravity and Claude Code global rule paths and verifies SHA-256 hashes.
+- `sync-linux.sh` *(on hold until v1)* — Links (or copies with `--copy`) `AGENTS.md` on Linux/macOS and verifies SHA-256 hashes.
 - `.gitignore` & `.gitattributes` — Keep secrets out of Git and preserve Unix LF line endings for `*.sh`.
 
 ## 3. Dated Decisions
 - **2026-12-08 — Copy-on-sync on Windows vs. Symlinks on Linux**:
   - On Windows, creating symlinks often fails without Administrator privileges or Developer Mode. `sync-windows.ps1` copies `AGENTS.md` into both target paths and verifies byte-for-byte SHA-256 equality.
   - On Linux/DigitalOcean VM (and macOS), `sync-linux.sh` uses `ln -sf` symlinks by default (with an optional `--copy` mode) and verifies SHA-256 hashes.
-- **2026-12-08 — Private Repo under `grantindo74-arch`**: Personal workflow configuration belongs under `grantindo74-arch` as a private repo, cloned locally at `C:\Users\user\code\agent-standards` with repo-local Git author config (`grantindo74-arch`).
+- ~~**2026-12-08 — Private Repo under `grantindo74-arch`**~~ *(superseded the same day by "Going public", below)*: Personal workflow configuration belongs under `grantindo74-arch` as a private repo, cloned locally at `C:\Users\user\code\agent-standards` with repo-local Git author config (`grantindo74-arch`).
 
 - **2026-12-08 — Planning stage (owner)**: This repo is the planning space for the global rules, worked on by several agents (Antigravity, Claude). It is not live yet. On the laptop (and the droplet and cloud sessions) the live setup is still the separate `claude-global` repo: each machine's `~/.claude/CLAUDE.md` holds a pointer line `@<path>/claude-global/GLOBAL.md` plus machine-only notes, refreshed hourly. Don't run the sync scripts outside the desktop until the switch-over is planned.
 - **2026-12-08 — End goal (owner)**: Every device-level Claude file (`~/.claude/CLAUDE.md`) should simply **point to** this repo's `AGENTS.md`, because the standards and repos must be agent-agnostic and several agents must work in them the same way. `AGENTS.md` is the open, cross-tool standard ([agents.md](https://agents.md/)). This makes this repo's `AGENTS.md` the base text for the final rules, with anything newer from `claude-global`'s `GLOBAL.md` merged in.
@@ -39,6 +44,12 @@ Keep **one** single source of truth (`AGENTS.md`) for personal global AI coding 
   one tool's user-level skills folder on one machine) before the v1 launch. This is separate from the "no sync"
   rule, which protects the live global rules files (`~/.claude/CLAUDE.md`, `~/.gemini/config/AGENTS.md`); a pilot
   never touches those. Pipeline and pilot rules: section 3c *(approved by the owner the same day)*.
+- **2026-12-13 — Privacy & stale-docs cleanup (owner approved)**: Plan in section 3d. Commits from every clone use
+  the account's GitHub noreply email (the Desktop clone was switched the same day). Personal emails and private
+  repo names were removed from the files; removing them from Git history stays in Phase 0.5.
+- **2026-12-13 — `AGENTS.md` left unchanged until v1 (owner)**: its header still says "private repo", but it is
+  the live rules text copied into the Desktop's global rules files. It gets fixed in the one planned v1 rewrite,
+  not piecemeal.
 
 ### Open questions (from the 2026-12-08 grill, run in Claude Code on the laptop)
 1. If public: which account owns it? The owner's rule from the same day says public projects go on the brand account, private on the personal one; `claude-global` is already a public repo on the personal account.
@@ -91,7 +102,7 @@ Keep **one** single source of truth (`AGENTS.md`) for personal global AI coding 
   - [ ] Run one skill (`wrap-up-session`, the owner's first pick) through the pipeline end to end as the first pilot.
 - **Phase 0.5 — Finalize Specs & Pre-Launch Cleanup**:
   - [ ] Separate repo-local `AGENTS.md` from distributed global `AGENTS.md` + `skills/` + `templates/` + `adapters/`.
-  - [ ] Scrub emails and private repo names from files (and rebuild/clean git history before v1 launch).
+  - [ ] Scrub emails and private repo names from files (and rebuild/clean git history before v1 launch). *Files done 2026-12-13 (section 3d); `AGENTS.md` header and Git history still to do.*
   - [ ] Confirm final GitHub account owner for the public `agent-standards` repo.
   - [ ] Spec the `claude-global` -> `agent-standards` cutover (preserving `~/.claude/CLAUDE.md` machine-only notes, hourly pulls, cloud `SessionStart` hook, web-chat summary, and shared-laptop safety).
   - [ ] Spec project starter templates (`AGENTS.md`, `@AGENTS.md` `CLAUDE.md`, `DESIGN-PLAN.md`, `HANDOFF.md`) and workspace folder conventions.
@@ -173,16 +184,85 @@ Each skill's spec carries a **Status** line: `idea → grilled → spec'd → bu
 2. User-level skill folders for Antigravity and Codex (to verify from their docs).
 3. How the v1 launch will turn piloted copies into the shared library (link, copy, or plugin), alongside the existing open question on how Claude Code reads `.agents/skills/`.
 
+---
+
+## 3d. Cleanup Plan: privacy + stale docs *(drafted 2026-12-13, Claude Code on the Desktop — APPROVED by the owner and done the same day)*
+
+### Goal
+Stop new personal details from reaching this public repo, remove the ones already in its files, and make the
+docs agree with the planning-stage decisions so no agent follows outdated instructions.
+
+### Findings (checked 2026-12-13 on the Desktop)
+1. The Desktop clone's repo-local Git email is a personal address; the Laptop already commits with the account's
+   GitHub noreply address. The only 2 commits carrying a personal email are the Desktop's two (`d6fa915`, `05b2a22`).
+2. `AGENT-BRIEFING.md` contains both personal email addresses (section 3) and the names of other, private repos
+   (section 2).
+3. `README.md` still tells readers to run the sync scripts, which the 2026-12-08 planning-stage decision put on hold.
+4. This file still calls the repo private (header, section 3 decision, section 6 check #1, which would now fail),
+   and sections 1, 2, 5 and 6 describe the original sync-first plan instead of the v0 planning stage.
+
+### Steps
+1. **Desktop Git email:** set this clone's repo-local `user.email` to the account's GitHub noreply address
+   (local setting only; nothing on GitHub changes).
+2. **`AGENT-BRIEFING.md`:** replace the email addresses with neutral wording ("a personal address" /
+   "the noreply address"), replace private repo names with "several private project repos", update the stale
+   "(Private)" label, and mark "Verify Claude Code auto-loading" done (tested 2026-12-13 on the Desktop).
+3. **`README.md`:** add the planning-stage warning at the top and mark the sync steps "on hold until v1".
+4. **`DESIGN-PLAN.md`:** header to "Public"; mark the 2026-12-08 "Private Repo" decision as superseded (kept,
+   not deleted, so the history stays readable); add `INBOX.md` and `AGENT-BRIEFING.md` to section 2; update
+   section 5 (stale-machines risk) and section 6 (check #1 expects `PUBLIC`; sync checks marked "v1"); tick
+   the email/repo-name scrub in Phase 0.5 as done *for files* (history still open).
+5. **`HANDOFF.md`:** add a session-log row and the Desktop's current status.
+6. **Commit locally**, then **ask the owner before pushing** (pushing to a public repo is publishing).
+
+### Out of scope
+- **Rewriting Git history** to remove the two old commits' email: stays in Phase 0.5 (before v1). It needs a
+  force-push and cannot reach copies already downloaded.
+- **`AGENTS.md`**: its header also says "private repo", but it is the live rules text, copied into this Desktop's
+  global rules files. Changing it means re-running the sync here. See open question 1.
+- Machine names and `C:\Users\user\...` paths (low risk; generic Windows paths).
+
+### Tools & costs
+Git, `gh` (read-only check), a text editor — **$0**. No accounts, no live systems touched.
+
+### Risks
+- **Wrong noreply address** → commits attributed to nobody. Mitigation: copy it from the Laptop's existing commits
+  (already public in this repo's history) and confirm with `git log -1 --format=%ae` before pushing.
+- **Editing another agent's history notes** in `AGENT-BRIEFING.md`. Mitigation: change only the private details
+  and stale labels; keep the timeline as written.
+
+### Pass/fail checks *(written before doing the work)*
+1. `git config user.email` in this clone returns the noreply address.
+2. `git grep -E '@(gmail|outlook|yahoo)\.com'` on the new commit finds nothing.
+3. `git grep` for the private repo names found on 2026-12-13 finds nothing.
+4. `README.md` opens with the planning-stage warning; its sync steps are marked on hold.
+5. `DESIGN-PLAN.md` contains no "(Private)" label outside the superseded decision; check #1 says `PUBLIC`, and
+   `gh repo view grantindo74-arch/agent-standards --json visibility` returns `PUBLIC`.
+6. The global rules files (`~/.claude/CLAUDE.md`, `~/.gemini/config/AGENTS.md`) keep SHA-256 `BD3A3607…8559`
+   (untouched).
+7. The new commit's author email (`git log -1 --format=%ae`) is the noreply address.
+8. Nothing is pushed until the owner says yes.
+
+### Open questions
+1. ~~Fix the "private repo" line in `AGENTS.md` now (and re-run `sync-windows.ps1` on the Desktop only), or leave
+   it for v1?~~ **Decided 2026-12-13 (owner): leave it for v1.**
+
 ## 4. Tools & Costs
 - Git, GitHub CLI (`gh`), PowerShell (`sync-windows.ps1`), Bash (`sync-linux.sh`) — **\$0**.
 
 ## 5. Risks & Mitigations
 - **GitHub account mix-up**: Check `gh auth status` before creating or pushing (`grantindo74-arch` owns this repo, while public/brand repos use `grantbuildswithai-creator`).
-- **Stale machines**: Changes pushed from one machine require running `git pull` + the local sync script on other machines.
+- **Stale clones**: several agents on several machines push here. Run `git fetch` and `git status` at the start of
+  every session; a Desktop clone was found 11 commits behind on 2026-12-13. (At v1, also re-run the local sync script.)
 - **Secrets exposure**: Never store API keys, tokens, passwords, or `.env` files in this repo.
+- **Personal data in a public repo**: no personal emails, private repo names, or family/personal details in files or
+  commit metadata. Every clone commits with the account's GitHub noreply email (`git config user.email`).
 
 ## 6. What "Done" Looks Like (Pass/Fail Checks)
-1. `gh repo view grantindo74-arch/agent-standards --json name,visibility,url` confirms the repo exists and `visibility` is `PRIVATE`.
+1. `gh repo view grantindo74-arch/agent-standards --json name,visibility,url` confirms the repo exists and `visibility` is `PUBLIC` *(updated 2026-12-13; the repo was made public on 2026-12-08)*.
+
+*Checks 2–4 apply at the v1 launch (sync is on hold until then):*
+
 2. Running `sync-windows.ps1` updates `C:\Users\user\.gemini\config\AGENTS.md` and `C:\Users\user\.claude\CLAUDE.md` with matching SHA-256 hashes against `AGENTS.md`.
 3. Opening a new Antigravity chat loads the updated global rules automatically.
 4. `sync-linux.sh` has LF-only line endings (`0` `\r` bytes), no secrets are present, and `git status` is clean.
