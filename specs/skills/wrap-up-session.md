@@ -4,7 +4,7 @@
 > **This repo is public:** nothing personal, no private repo names, no emails or tokens.
 
 ## 1. Status
-- **Status:** piloting *(Stage 4 COMPLETE 2026-12-13 in both Claude Code and Antigravity on `c6b99dab…`; **Stage 5 Pilot LIVE 2026-12-13** on Windows Desktop / Antigravity — discovery, rollback, and global-rules integrity all verified)*
+- **Status:** piloting *(Stage 4 COMPLETE 2026-12-13 in both Claude Code and Antigravity on `c6b99dab…`; **Stage 5 Pilot CONFIRMED LIVE 2026-12-13** on Windows Desktop in **both** Antigravity and Claude Code — discovery, rollback, global-rules integrity, and real-world Gate 3/4 privacy catch all verified)*
 - **Created:** 2026-12-12 · **Last updated:** 2026-12-13
 
 ## 2. Problem
@@ -217,4 +217,4 @@ repos rebuilt and **all** checks re-run (not just #5a) to catch side effects, pl
 | Date | Machine | Tool | Repo commit | Result |
 | :--- | :--- | :--- | :--- | :--- |
 | 2026-12-13 | Windows Desktop | Antigravity | `4492e54` (`SKILL.md` `c6b99dab…`) | **Installed, verified & used live:** Copied verbatim to `~/.gemini/config/skills/wrap-up-session/SKILL.md` (folder did not previously exist). Fresh session auto-discovered skill (`16` skills); rollback verified (`15` skills); active copy restored with matching SHA-256. Global rules unchanged (`BD3A3607…8559`). **Owner confirmed it worked in a real Antigravity session (2026-12-13).** |
-| 2026-12-13 | Windows Desktop | Claude Code | `4492e54` (`SKILL.md` `c6b99dab…` + `adapters/claude-code/wrap-up-session.yaml`) | **Installed (awaiting live test):** Copied to `~/.claude/skills/wrap-up-session/SKILL.md` with `disable-model-invocation: true` merged into frontmatter (verified exact 1-line UTF-8 diff; `~/.claude/skills/synced/` untouched; global rules SHA-256 unchanged `BD3A3607…8559`). Invoke in Claude Code via `/wrap-up-session`. Awaiting owner confirmation before pushing commits. |
+| 2026-12-13 | Windows Desktop | Claude Code | `4492e54` (`SKILL.md` `c6b99dab…` + `adapters/claude-code/wrap-up-session.yaml`) | **Installed & confirmed live:** Copied to `~/.claude/skills/wrap-up-session/SKILL.md` with `disable-model-invocation: true` merged into frontmatter (verified exact 1-line UTF-8 diff; `~/.claude/skills/synced/` untouched; global rules SHA-256 unchanged `BD3A3607…8559`). **Owner ran `/wrap-up-session` in a real repo (2026-12-13): worked cleanly, and Gate 3/4 caught a personal commit email and prompted switching that repo to a GitHub noreply email before pushing.** |
