@@ -8,7 +8,7 @@
 
 ## Last Updated
 - **Date**: 2026-12-13
-- **Tool**: Antigravity, on the Windows Desktop
+- **Tool**: Claude Code, on the Windows Desktop
 
 ## Start Here (any agent: Antigravity, Claude Code, others)
 Several agents work in this repo on several machines. Before changing anything:
@@ -40,14 +40,14 @@ workspaces. Dated decisions are in `DESIGN-PLAN.md` section 3; the v0 Idea Inbox
 - **Synced to GitHub (`origin/main`)**: Dec 8–9 commits rebased and pushed (`7b32aa9`); the `wrap-up-session` spec + build + adapter are pushed (`2b59b7e`, checked against `origin/main` on 2026-12-12).
 - **`wrap-up-session` Stage 4 status (tested vs. untested):**
   - **Built:** `specs/skills/wrap-up-session.md`, `skills/wrap-up-session/SKILL.md` (127 lines, open-spec frontmatter only), `adapters/claude-code/wrap-up-session.yaml` (`disable-model-invocation: true`), and `adapters/README.md`.
-  - **Tested:** Offline Python check against open Agent Skills spec + pan-agent/privacy rules passed (`0 errors`). **Official validator passed (Check #1):** Laptop (2026-12-12) and Desktop (2026-12-13), `uvx --from skills-ref agentskills validate ./skills/wrap-up-session` → `Valid skill`, exit 0. **Antigravity behavioral Checks #2–#10 passed (2026-12-13, Desktop):** tested verbatim (zero edits to `SKILL.md`) across 10 isolated throwaway repos with local bare remotes; full results in `specs/skills/wrap-up-session.md` (section 10).
+  - **Tested:** Offline Python check against open Agent Skills spec + pan-agent/privacy rules passed (`0 errors`). **Official validator passed (Check #1):** Laptop (2026-12-12) and Desktop (2026-12-13), `uvx --from skills-ref agentskills validate ./skills/wrap-up-session` → `Valid skill`, exit 0. **Antigravity behavioral Checks #2–#10 passed (2026-12-13, Desktop):** tested verbatim (zero edits to `SKILL.md`) across 10 isolated throwaway repos with local bare remotes; full results in `specs/skills/wrap-up-session.md` (section 10). **Claude Code Checks #2–#10 (2026-12-13, Desktop):** 10 fresh headless Claude Code sessions, `SKILL.md` verbatim at project level; skill loaded natively in all 9 wrap-up runs and stayed quiet in the manual-only run. **All pass except #5a:** with an untracked `.env` and `.bak`, Claude Code left them out, reported them, but still committed and pushed the other files instead of stopping (Antigravity stopped). Cause: Gate 2's "would be included" wording allows both readings. Details in spec section 10.
   - **Validator gotcha (for every skill):** the package is `skills-ref` (v0.1.1, Anthropic, `anthropics/agentskills`) but its command is `agentskills`. `uvx skills-ref validate ...` fails. The correct command is now in `specs/skills/_TEMPLATE.md` and `DESIGN-PLAN.md` section 3c.
-  - **Untested:** Claude Code half of Behavioral Checks #2–#10 (and live `gh auth switch` behavior). Nothing installed to any user-level skills folder yet (Stage 5 Pilot waits on the Claude Code test).
+  - **Untested:** live `gh auth switch` behavior (blocked on purpose in both agents' tests). Nothing installed to any user-level skills folder yet. **Stage 5 Pilot waits on the owner's #5a decision** (Next Steps, item 1).
+  - **Side note:** the bundled Claude Code CLI on the Desktop is now signed in (owner, 2026-12-13, Claude plan). That created `~/.claude/skills/synced/` (Anthropic's account-synced built-in skills), unrelated to `wrap-up-session`.
 
 ## Session Log *(rolling — last 5–10 sessions; older entries in Git history)*
 | Date | Who | What |
 | :--- | :--- | :--- |
-| 2026-12-08 | Owner + Antigravity | Inspected `claude-global` read-only; recorded the 4 v1 architectural principles (`AGENTS.md` + `@AGENTS.md`, `SKILL.md`, progressive disclosure, portable core vs. tool adapters) and created `specs/github-multi-account.md`; owner approved **Option C** in principle (deferred to v1, VM needs both accounts). |
 | 2026-12-08 | Claude Code (Laptop) | Reviewed the spec and tested its core claims in a throwaway sandbox (not the real Git config): folder-based identity, fail-closed commits, and the folder's SSH setting during `git clone` all worked on Git 2.55. |
 | 2026-12-08 | Owner + Claude Code | Spec updated: added open items 5–7 (Windows must use system OpenSSH; `IdentitiesOnly=yes`; keys for background jobs/AI agents and the VM user security choice), recorded "identity by folder, not by repo owner", and added pass/fail checks 6–7 (private clone per account; GitHub email-privacy settings). |
 | 2026-12-08 | Owner + Antigravity | Consolidated the v0 Idea Inbox and staged roadmap into `DESIGN-PLAN.md` (section 3b) and deleted redundant `ROADMAP.md` with owner approval; added the **Session Wrap-Up `SKILL.md`** idea to the v0 Idea Inbox; reconciled this handoff. |
@@ -57,19 +57,22 @@ workspaces. Dated decisions are in `DESIGN-PLAN.md` section 3; the v0 Idea Inbox
 | 2026-12-12 | Owner + Claude Code (Laptop) | Ran the official validator on `wrap-up-session`: passed. Found the package/command name mix-up (`skills-ref` vs. `agentskills`) and recorded the correct command in the spec template, `DESIGN-PLAN.md` 3c (open question 1 answered) and the skill's spec. Fixed a stray space in the skill's `description` ("account/ live-deploy"). |
 | 2026-12-13 | Owner + Claude Code (Desktop) | Found the Desktop clone 11 commits behind; pulled. Confirmed Claude Code auto-loads the global rules. Ran the approved privacy & stale-docs cleanup (`DESIGN-PLAN.md` 3d): Desktop commit email → noreply; emails and private repo names removed from `AGENT-BRIEFING.md`; planning-stage warning added to `README.md`; "private" labels, Goal, layout, risks and check #1 fixed in `DESIGN-PLAN.md`; "Start Here" checklist added here for Antigravity and other agents. Owner decided `AGENTS.md` stays unchanged until v1. |
 | 2026-12-13 | Owner + Antigravity (Desktop) | Verified official validator passes on Desktop (`Valid skill`), verified Antigravity user-level skills path (`~/.gemini/config/skills/<name>/SKILL.md`) in `DESIGN-PLAN.md` 3c, and ran Antigravity's half of `wrap-up-session` Checks #2–#10 verbatim in 10 isolated throwaway repos with local bare remotes — all passed (global rules SHA-256 unchanged). Recorded results in `specs/skills/wrap-up-session.md` and `skills/IDEAS.md`. |
+| 2026-12-13 | Owner + Claude Code (Desktop) | Ran the Start Here checklist (in sync, noreply email, right `gh` account). Owner signed in the bundled Claude Code CLI; ran Claude Code's half of `wrap-up-session` Checks #2–#10 as 10 fresh headless sessions in throwaway repos (zero `SKILL.md` edits, global rules and `gh` account unchanged). All pass except **#5a** (reported secrets/stray files but didn't stop). Recorded in the spec (section 10) and here; owner decision needed. |
 
 ## Next Steps
 1. **Finish testing `wrap-up-session` (complete Stage 4):**
    - ~~Run the official validator~~ Done 2026-12-12 (Laptop) and 2026-12-13 (Desktop) — passed. Re-run after any `SKILL.md` edit: `uvx --from skills-ref agentskills validate ./skills/wrap-up-session`.
    - ~~Antigravity Checks #2–#10~~ Done 2026-12-13 (Desktop) — all passed with zero edits to `SKILL.md`.
-   - **Remaining:** Run `skills/wrap-up-session/SKILL.md` in **Claude Code** against Checks #2–#10 in `specs/skills/wrap-up-session.md` (throwaway test repo, no edits to `SKILL.md`).
-   - Once Claude Code passes too, get owner approval for **Stage 5 (Pilot)** on the Laptop (copy to one tool's user-level skills folder, never touching global rules).
+   - ~~Claude Code Checks #2–#10~~ Done 2026-12-13 (Desktop) — all pass except **#5a**.
+   - **Remaining — owner decision on #5a:** (a) tighten Gate 2 in `SKILL.md` to stop whenever a secret or stray file is *present* (staged or not), then re-run the validator and #5a in **both** agents; or (b) accept "leave out and report" as intended and update Check #5 in the spec.
+   - Then get owner approval for **Stage 5 (Pilot)** on the Laptop (copy to one tool's user-level skills folder, never touching global rules).
+   - Optional polish (both agents saw it): when Gate 1 stops on detached HEAD, notes files are already edited. Consider moving Gate 1 before Step 3 in the same `SKILL.md` edit.
 2. **Review `INBOX.md`:** Review the 3 Dec 9 entries in `INBOX.md` in a focused `agent-standards` session and move accepted ideas into `DESIGN-PLAN.md` (section 3b).
 3. **Owner:** keep dropping class takeaways into `DESIGN-PLAN.md` (section 3b) and new skill ideas into `skills/IDEAS.md`.
 4. **Settle the multi-account spec's open items** in `specs/github-multi-account.md` (section 5, "Still Open"): folder names, noreply email, the future of `gh-use`, repo migration plan, plus items 5–7.
 5. **Before any v1 cutover:** work through `DESIGN-PLAN.md` section 3b, Phase 0.5 (repo structure, Git-history privacy clean-up + `AGENTS.md` header, account ownership, sync/cutover spec, templates, folder standard). *File privacy clean-up done 2026-12-13.*
 
-**Good next task for Claude Code:** the Claude Code half of step 1 (run `wrap-up-session` Checks #2–#10 in throwaway test repos with zero edits to `SKILL.md`), which unblocks Stage 5 Pilot. **Good next task for either agent:** step 2 (triage the 3 entries in `INBOX.md` with the owner).
+**Good next task for either agent:** once the owner picks (a) or (b) for #5a, make that change and re-run #5a in both agents; or step 2 (triage the 3 entries in `INBOX.md` with the owner).
 
 ## History (superseded; do not run)
 The original Antigravity handoff listed these steps. They are on hold until v1 is planned:

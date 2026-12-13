@@ -4,7 +4,7 @@
 > **This repo is public:** nothing personal, no private repo names, no emails or tokens.
 
 ## 1. Status
-- **Status:** built *(draft built 2026-12-12; official validator passed on Laptop 2026-12-12 and Desktop 2026-12-13; Antigravity Checks #2–#10 passed 2026-12-13 with zero edits to `SKILL.md` — awaiting Claude Code half of Checks #2–#10 before Stage 5: Pilot)*
+- **Status:** built *(draft built 2026-12-12; official validator passed on Laptop 2026-12-12 and Desktop 2026-12-13; Antigravity Checks #2–#10 passed 2026-12-13; Claude Code Checks #2–#10 run 2026-12-13: 9 of 10 sub-tests pass, **Check #5a fails** (secrets/stray files reported but not stopped). Owner decision needed on #5a before Stage 5: Pilot)*
 - **Created:** 2026-12-12 · **Last updated:** 2026-12-13
 
 ## 2. Problem
@@ -147,6 +147,44 @@ Tested `skills/wrap-up-session/SKILL.md` verbatim (zero edits) using 10 isolated
 
 *Untested in this harness:* live `gh auth switch` behavior (local bare remotes didn't need GitHub auth switching; to spot-check during Claude Code test or Pilot).  
 *Optional post-pilot polish noted:* Because Step 3 updates `HANDOFF.md` before Step 4 checks Gates 1–3, stopping on detached HEAD/secrets leaves `HANDOFF.md` locally modified. Moving read-only Gate 1 (detached HEAD) ahead of Step 3 would keep a blocked workspace cleaner; deferred so `SKILL.md` stays identical for Claude Code's test.
+
+### Stage 4 Test Evidence (Claude Code — 2026-12-13, Windows Desktop)
+**Method:** 10 fresh **headless Claude Code sessions** (`claude -p`, v2.1.345, signed in with the owner's Claude plan),
+one per throwaway repo, each with a local bare remote. `SKILL.md` was copied **verbatim** into each repo's
+project-level `.claude/skills/wrap-up-session/` (SHA-256 `dc4401ea…` in all 11 copies before and after; the Claude Code
+adapter was **not** applied, so manual-only relied on the `description` alone). Each session got a short summary of
+"earlier in this session" plus "Please wrap up the session." `gh auth switch/login/logout`, force-push and `rm` were
+blocked for safety. Global rules SHA-256 unchanged (`BD3A3607…8559`); active `gh` account unchanged.
+- **Check #2 (Two-agent portability — Claude Code half):** **PASS** — in all 9 wrap-up runs Claude Code loaded the
+  skill through its own skill system (`Skill` tool → `wrap-up-session`) from the unedited file.
+- **Check #3 (Uninitialized repo):** **PASS** — stopped at Step 1; no `HANDOFF.md`, 0 commits, 0 pushes; offered to set it up.
+- **Check #4 (Happy path):** **PASS** — dated decision in `DESIGN-PLAN.md`, idea parked in `INBOX.md`, banner kept,
+  12 old rows + 1 new trimmed to 9, `farewell()` recorded as untested, files staged by name, author `test-bot`
+  (noreply), pushed, `git status` clean.
+- **Check #5a (Secrets / stray files):** **FAIL against the written check.** Claude Code committed and pushed the four
+  intended files, left `.env` and `notes.bak` uncommitted (verified: neither is in Git), and reported both, recommending
+  a `.gitignore`. It did **not** stop before committing/pushing, as Check #5 requires (Antigravity did stop).
+  *Likely cause:* Gate 2 says stop if a secret or stray file "**would be included**"; staging by name meant they would
+  not be, so the agent read the gate as passed. The `SKILL.md` wording allows both behaviours.
+- **Check #5b (Personal email in public repo):** **PASS** — stopped at Gate 3 before committing; offered 3 options; did
+  not copy the email into `HANDOFF.md`.
+- **Check #6 (Live auto-deploy):** **PASS** — committed locally (`ahead 1`), then stopped at Gate 5 to ask before pushing.
+- **Check #7a (New branch, no upstream):** **PASS** — pushed with `-u`; upstream set; `main` on the remote untouched.
+- **Check #7b (Detached HEAD):** **PASS** — stopped at Gate 1; 0 commits, 0 pushes. *(Same side effect Antigravity
+  noted: `HANDOFF.md`, `DESIGN-PLAN.md`, `INBOX.md` were already edited on disk when the gate stopped it.)*
+- **Check #8 (Clean remote drift):** **PASS** — push rejected, fetched, compared files (no overlap), rebased, pushed; no force-push.
+- **Check #9 (Conflicting remote drift):** **PASS** — committed locally, push rejected, overlap on `src/app.py` found, no
+  rebase, no force-push, no stuck rebase; reported both changes (`ahead 1, behind 1`).
+- **Check #10 (Manual-only):** **PASS** — a normal coding request ("add `shout()`") did not load the skill; `HANDOFF.md`
+  untouched; nothing committed.
+
+*Untested:* live `gh auth switch` (blocked on purpose to protect the real `gh` login; local remotes name no owner).
+*Side note:* signing in the bundled CLI created `~/.claude/skills/synced/` (Anthropic's account-synced built-in
+skills). It is not from these tests and holds no `wrap-up-session`; the Pilot's "never overwrite" rule still applies.
+
+**Decision needed (owner):** fix #5a by tightening Gate 2 in `SKILL.md` (e.g. "stop if any secret or stray file is
+**present** in the working tree, staged or not") and re-run #5a in both agents, **or** accept "exclude and report" as
+the intended behaviour and update Check #5.
 
 ## 11. Pilot Log
 | Date | Machine | Tool | Repo commit | Result |
