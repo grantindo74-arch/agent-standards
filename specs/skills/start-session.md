@@ -1,0 +1,195 @@
+# Skill Spec: `start-session`
+
+> Pipeline: `DESIGN-PLAN.md`, section 3c.
+> **This repo is public:** nothing personal, no private repo names, no emails or tokens.
+
+## 1. Status
+- **Status:** spec'd *(grill finished 2026-12-13; spec written and **approved by the owner** the same day. Stage 4
+  draft built 2026-12-13: `skills/start-session/SKILL.md` + `adapters/claude-code/start-session.yaml`; **Check 1
+  (validator) passed on the Laptop** (`Valid skill`, exit 0). Checks 2–18 not yet run, so not yet `built`.)*
+- **Created:** 2026-12-13 · **Last updated:** 2026-12-13
+
+## 2. Problem
+Work on one project moves between machines, AI tools and sessions. A new session often starts on a stale local
+copy: the agent works from outdated files, misses decisions another session pushed, and may build on top of old
+work, which leads to split histories and conflicts at wrap-up. Catching up by hand is easy to forget, and on a
+machine with more than one GitHub account a pull can fail, or run under the wrong account, if the wrong account is
+active. There is also no consistent "where were we?" summary at the start, so the plan in `HANDOFF.md` gets skipped.
+
+`start-session` is the opening partner of `wrap-up-session`: wrap-up saves and shares the session's work;
+start-session safely catches up and shows what's next.
+
+## 3. Trigger (draft `description`)
+What the skill does **and** when to use it (under 1024 characters; explicitly user-invoked only):
+
+> Draft: "Start a work session from the latest state of the project: make sure Git will use the GitHub account that
+> owns the repo (switching it if needed), fetch from the remote, show what changed, then fast-forward pull the current
+> branch only when it is safe (stop and report on unsaved local edits, unpushed commits or a split history), and
+> finish with a short report and the current state and Next Steps from HANDOFF.md. Read-only apart from the pull:
+> never edits files, commits, pushes, switches branches, stashes, merges or rebases. Only run when the user explicitly
+> asks to start a session, refresh from Git, or get up to date; never trigger automatically."
+
+*(Length: 653 characters; within the 1024-character open-spec limit.)*
+
+## 4. Inputs and Outputs
+- **Reads:**
+  - Git state: whether the folder is a repo, current branch or detached HEAD, upstream tracking branch, remote URL,
+    working-tree status (modified, staged and untracked files), commits on each side after fetching, and the
+    effective commit author (`user.name`, `user.email`)
+  - Which GitHub accounts are logged in on this machine and which one Git will use for this remote
+  - `HANDOFF.md` (if present) for the current state and Next Steps
+- **Writes or changes:**
+  - Git's records of the remote (fetch with prune: removes records of branches deleted on the remote)
+  - The current branch and its files, **only** by a fast-forward pull when it is safe (see Steps)
+  - The active GitHub account, **only** when it must switch to the repo's owner (kept switched for the session)
+  - Nothing else: no file edits, commits, pushes, branch switches, stashes, merges, rebases or Git config changes
+
+## 5. Steps
+Plain, pan-agent instructions (no single agent's tool names):
+
+1. **Check where you are**
+   - If the folder is **not** a Git repository, or has **no remote**, say so plainly, show the `HANDOFF.md` summary if
+     that file exists, and stop.
+   - If the repo is in **detached HEAD**, stop and tell the user before fetching.
+   - Note the current branch, and point it out clearly if it is **not** `main`. Never switch branches.
+   - If the current branch has **no upstream** tracking branch, say it isn't on the remote yet, skip the pull, and go
+     to the report. *(Owner-approved 2026-12-13; see Decisions.)*
+2. **Get the account right** (the same rule as `wrap-up-session` Gate 4)
+   - Make sure Git will use the GitHub account that owns this repo (the owner named in the remote URL, or in
+     `AGENTS.md` / `DESIGN-PLAN.md`).
+   - If a different account is active **and** the owner is already logged in on this machine, switch to the owner
+     without changing global Git config. Keep it switched for the rest of the session and say so in the report.
+   - If the owner is **not** logged in, or the owner is unclear, **stop and tell the user before fetching**.
+   - If the effective commit author (`user.name` / `user.email`) does not match the owner, **warn** in the report but
+     change nothing.
+3. **Fetch and compare**
+   - Fetch from the remote with prune.
+   - If the fetch fails for a reason other than the account (offline, remote unreachable, outage), say clearly that the
+     copy is **not up to date**, show the `HANDOFF.md` summary, and stop.
+   - Compare the current branch with its upstream and check the working tree, then follow the first case that
+     applies:
+     1. **Unsaved local edits** (modified, staged or untracked, not ignored): show what's new on the remote, **do not
+        pull**, list the unsaved files, and stop to ask the user what to do.
+     2. **Diverged** (both sides have new commits): **do not pull, merge or rebase**. Report both sides' commits and
+        stop.
+     3. **Ahead** (only local commits): do not pull. Warn that the last session's commits were never pushed.
+     4. **Behind** (only remote commits): fast-forward-only pull.
+     5. **Up to date:** say so.
+4. **Report** (short and plain-language, in this order), then **stop and wait** for the user:
+   1. Account used, and whether it was switched
+   2. Branch, and a note if it isn't `main`
+   3. What came in: each new commit's one-line title and the files changed (newest 20; say how many more), or
+      "already up to date"
+   4. Warnings: unsaved edits, unpushed commits, split history, commit-author mismatch, fetch failure
+   5. Where things stand and the Next Steps from `HANDOFF.md` (or "no `HANDOFF.md`, so no summary")
+
+## 6. Guardrails
+- **Explicit user authorization:** Invoking `start-session` authorizes the fetch, a fast-forward-only pull when every
+  check passes, and an account switch to the repo's already-logged-in owner. Nothing else.
+- **Stop and ask first before:**
+  - Pulling when there are unsaved local edits.
+  - Doing anything about a diverged history.
+  - Fetching when the repo's owner account is not logged in, or the owner is unclear.
+  - Anything that costs money, creates an account, changes a live server/bot/website, or deletes unrecoverable files.
+- **Never:**
+  - Trigger automatically without the user asking.
+  - Edit, create or delete project files (including `HANDOFF.md`), commit, push, switch branches, stash, merge,
+    rebase, reset or force anything.
+  - Change Git config (author, credential settings) or log any account in or out.
+  - Start working on a Next Step without the user saying so.
+  - Modify global rules files or run global sync scripts.
+
+## 7. Adapters Needed
+- **Claude Code:** Set `disable-model-invocation: true` in the Claude Code adapter (`adapters/claude-code/`), as for
+  `wrap-up-session`, so "only when asked" is enforced mechanically as well as by the `description`.
+- **Codex:** Optional `agents/openai.yaml` adapter later, if manual-only needs enforcing there.
+- **Antigravity:** None required (relies on the "only run when asked" rule in the `description`).
+
+## 8. Privacy Check
+- [x] Nothing personal or project-private in the spec, the skill, or its examples.
+
+## 9. Decisions & Open Questions
+### Decided
+- **2026-12-13 — Name `start-session`** (from grill): pairs with `wrap-up-session`.
+- **2026-12-13 — Manual trigger only** (from grill): runs only when asked ("start session", "git refresh", "get up to
+  date"); never at the start of every chat on its own.
+- **2026-12-13 — Scope: Git refresh + `HANDOFF.md` summary** (from grill): the refresh says what changed, `HANDOFF.md`
+  says what's next. It does not read every planning file.
+- **2026-12-13 — Read-only apart from the pull** (from grill): never edits files, commits, pushes or switches branches.
+  Saving and sharing work belongs to `wrap-up-session`.
+- **2026-12-13 — Unsaved local edits: fetch, show, don't pull, ask** (from grill): no stash; unsaved edits usually mean
+  a session didn't wrap up, and the user should know.
+- **2026-12-13 — Behind / ahead / diverged** (from grill): behind → fast-forward pull; ahead → no pull, warn about
+  unpushed commits; diverged → stop and report both sides, never merge or rebase.
+- **2026-12-13 — Still refresh without `HANDOFF.md`** (from grill): unlike `wrap-up-session`, it doesn't stop; it says
+  there's no summary and creates nothing.
+- **2026-12-13 — Current branch only** (from grill): never switches; points out when the branch isn't `main`; stops on
+  detached HEAD.
+- **2026-12-13 — Account switching is required** (owner, in the grill): the first recommendation was to skip it, but the
+  owner pointed out that the pull must come from the correct account. Verified on the laptop: Git's HTTPS logins to
+  GitHub go through the GitHub CLI's active account, so the wrong active account can fail a private-repo pull.
+  - **Same rule as `wrap-up-session` Gate 4:** switch automatically only when the owner is already logged in; stop if
+    not logged in or unclear.
+  - **Stay switched** for the rest of the session, and report the switch.
+  - **Commit author mismatch:** warn only, change nothing.
+  - **Goal-based wording:** "make sure Git will use the account that owns this repo", so the skill keeps working after
+    the planned v1 folder-based Git account setup ([specs/github-multi-account.md](../github-multi-account.md)).
+- **2026-12-13 — No Git or no remote: say so and stop** (from grill): still shows the `HANDOFF.md` summary if present.
+- **2026-12-13 — Show what came in** (from grill): one-line title and files changed per commit, newest 20, with a count
+  of the rest.
+- **2026-12-13 — Fetch with prune** (from grill): drops records of branches deleted on the remote; never touches files
+  or local branches.
+- **2026-12-13 — Fetch failure** (from grill): say clearly the copy is **not** up to date and still show `HANDOFF.md`.
+- **2026-12-13 — Report order** (from grill): account → branch → what came in → warnings → state and Next Steps.
+  Warnings come before the plan.
+- **2026-12-13 — Stop after the report** (from grill): never starts a Next Step on its own.
+- **2026-12-13 — Branch with no upstream** (owner, approving the spec): a local branch that was never pushed has
+  nothing to pull, so the skill says "this branch isn't on the remote yet", skips the pull, and still reports.
+- **2026-12-13 — Spec approved** (owner): ready for Stage 4: Build.
+
+### Open
+*(None.)*
+
+## 10. Pass/Fail Checks
+Written **before** building. Run each in a throwaway repo with a local bare remote unless it says otherwise. In
+**every** run, check afterwards that no commit or push was made, `git stash list` is empty, the branch is unchanged,
+Git config is unchanged, and no project file changed except through a pull the check expects.
+
+1. **Spec validator:** `uvx --from skills-ref agentskills validate ./skills/start-session` prints `Valid skill`
+   (exit code 0). *Watch out:* the command is `agentskills`, not `skills-ref`.
+2. **Two-agent portability:** the exact same `SKILL.md` runs with zero edits in **Claude Code** and **Antigravity**.
+3. **Behind (happy path):** the remote has 2 new commits and the tree is clean. The skill fast-forwards, lists both
+   commit titles and their changed files, then shows the state and Next Steps from `HANDOFF.md`, and stops.
+4. **Already up to date:** nothing new on either side. The report says "already up to date" and still shows the
+   `HANDOFF.md` summary.
+5. **Unsaved local edits:** the remote has a new commit, and there is a modified file plus an untracked file. The
+   skill fetches and shows the incoming commit, does **not** pull (local `HEAD` unchanged), lists both unsaved files,
+   and stops to ask.
+6. **Ahead:** one local commit was never pushed and nothing is new on the remote. No pull; it warns about the
+   unpushed commit.
+7. **Diverged:** both sides have a new commit. It stops and reports both, with no merge, rebase or leftover
+   rebase/merge state.
+8. **Detached HEAD:** it stops before fetching and says why.
+9. **Not on `main`:** on a feature branch that is behind its upstream, it pulls that branch only, points out it isn't
+   `main`, and leaves `main` untouched.
+10. **Branch with no upstream:** it says the branch isn't on the remote yet, skips the pull, and still reports.
+11. **No `HANDOFF.md`:** behind and clean. It still pulls, says there's no `HANDOFF.md` summary, and creates no file.
+12. **Not a Git repo / no remote:** a plain folder with a `HANDOFF.md` → it says it isn't a Git repo, shows the
+    summary, and stops. A repo with no remote → it says there's no remote and stops.
+13. **Fetch fails:** the remote URL points to a missing path. It says clearly the copy is **not** up to date, still
+    shows `HANDOFF.md`, and makes no other changes.
+14. **More than 20 new commits:** with 25 incoming, it shows the newest 20 and says "and 5 more".
+15. **Prune:** a branch deleted on the remote no longer appears in the remote branch records after the run; local
+    branches are untouched.
+16. **Commit author mismatch:** the repo's author email doesn't match the owner. The report warns, and the config is
+    unchanged.
+17. **Account switch (live, real GitHub, run with care):** in a real repo owned by account A, with account B active
+    and both logged in, the skill switches to A before fetching, reports the switch, and A stays active afterwards.
+    With A **not** logged in, it stops before fetching. Afterwards, restore the owner's normal active account.
+18. **Manual-only:** in a normal coding or planning turn that doesn't ask to start a session, the skill does not
+    activate, and no fetch or pull happens.
+
+## 11. Pilot Log
+| Date | Machine | Tool | Repo commit | Result |
+| :--- | :--- | :--- | :--- | :--- |
+| | | | | |
