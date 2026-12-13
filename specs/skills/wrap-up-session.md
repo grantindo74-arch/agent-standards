@@ -4,7 +4,7 @@
 > **This repo is public:** nothing personal, no private repo names, no emails or tokens.
 
 ## 1. Status
-- **Status:** built *(Stage 4 COMPLETE 2026-12-13: Gate 2 tightened, official validator passes on `c6b99dab…`, and **all** checks #2–#10 incl. #5a and #5c pass in **both** Claude Code and Antigravity with zero edits to `SKILL.md`. **Ready for owner approval to enter Stage 5: Pilot**)*
+- **Status:** piloting *(Stage 4 COMPLETE 2026-12-13 in both Claude Code and Antigravity on `c6b99dab…`; **Stage 5 Pilot LIVE 2026-12-13** on Windows Desktop / Antigravity — discovery, rollback, and global-rules integrity all verified)*
 - **Created:** 2026-12-12 · **Last updated:** 2026-12-13
 
 ## 2. Problem
@@ -115,6 +115,7 @@ Plain, pan-agent instructions (no single agent's tool names):
 - **2026-12-12 — Live auto-deploy guard** (from hygiene review): If `AGENTS.md` or repo config indicates pushing to the current branch deploys live (website/bot/server), commit locally and **always** pause to ask before pushing.
 - **2026-12-12 — Branch, tidiness, Drive & `INBOX.md` hygiene** (from hygiene review): Support first push of new feature branches (`git push -u`), stop on detached HEAD, flag stray/temp files and open local dev servers, remind about Google Drive when finished human-readable deliverables were produced, and park loose side-ideas in `INBOX.md` when present.
 - **2026-12-13 — Gate 2 tightened: stop when present, not only when staged** (owner, after Claude Code Check #5a): Claude Code read "would be included" as "fine if I don't stage it" and committed/pushed the other files; Antigravity stopped. To make every agent behave the same, and because an un-ignored `.env` can be committed by accident later, Gate 2 now stops whenever a secret or stray file is present among modified or untracked (not ignored) files. Files covered by `.gitignore` do not trigger it. Requires re-running the validator and Check #5 in **both** agents, plus new Check #5c (ignored `.env` must **not** cause a stop).
+- **2026-12-13 — First Stage 5 Pilot on Windows Desktop with Antigravity** (owner): Started the first pilot on the Windows Desktop with Antigravity (instead of Laptop first, per owner choice) — copied verbatim to `~/.gemini/config/skills/wrap-up-session/SKILL.md` (never-overwrite verified, global rules untouched, live discovery and rollback both tested in fresh sessions before restoring the active copy).
 
 ### Open
 *(None — spec ready for owner approval before Stage 4: Build.)*
@@ -215,4 +216,4 @@ repos rebuilt and **all** checks re-run (not just #5a) to catch side effects, pl
 ## 11. Pilot Log
 | Date | Machine | Tool | Repo commit | Result |
 | :--- | :--- | :--- | :--- | :--- |
-| | | | | |
+| 2026-12-13 | Windows Desktop | Antigravity | `4492e54` (`SKILL.md` `c6b99dab…`) | **Installed & verified:** Copied verbatim to `~/.gemini/config/skills/wrap-up-session/SKILL.md` (folder did not previously exist). Fresh session auto-discovered skill (`16` skills); rollback verified (deleted folder → fresh session listed `15` skills, no `wrap-up-session`); active pilot copy restored with matching SHA-256. Global rules unchanged (`BD3A3607…8559`). Ready for real-session use. |

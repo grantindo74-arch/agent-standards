@@ -99,7 +99,7 @@
   - [x] Draft multi-account Git/GitHub spec ([specs/github-multi-account.md](specs/github-multi-account.md)) and approve **Option C** in principle (deferred to v1; VM needs both accounts).
   - [ ] Gather takeaways from the two AI-agent classes into the inbox above.
   - [x] Approve the skill pipeline (section 3c) and set up `skills/IDEAS.md` and the spec template (2026-12-08).
-  - [ ] Run one skill (`wrap-up-session`, the owner's first pick) through the pipeline end to end as the first pilot.
+  - [x] Run one skill (`wrap-up-session`, the owner's first pick) through the pipeline end to end as the first pilot. *(Entered Stage 5 Pilot on 2026-12-13 on Desktop + Antigravity; discovery, rollback, and global-rules integrity all verified.)*
 - **Phase 0.5 — Finalize Specs & Pre-Launch Cleanup**:
   - [ ] Separate repo-local `AGENTS.md` from distributed global `AGENTS.md` + `skills/` + `templates/` + `adapters/`.
   - [ ] Scrub emails and private repo names from files (and rebuild/clean git history before v1 launch). *Files done 2026-12-13 (section 3d); `AGENTS.md` header and Git history still to do.*
