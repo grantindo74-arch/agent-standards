@@ -13,6 +13,7 @@
 - `AGENTS.md` — Single source of truth for global workflow rules (edit this file only).
 - `CLAUDE.md` — Lightweight pointer (`Read AGENTS.md first`).
 - `DESIGN-PLAN.md` — Architecture, decisions, v0 idea inbox/roadmap, risks, and pass/fail checks.
+- `docs/standards/` — Adopted house standards moved from `ai-hero` ([file-naming.md](docs/standards/file-naming.md), [line-endings.md](docs/standards/line-endings.md)).
 - `specs/` — Detailed planning specs for individual workstreams (e.g., [specs/github-multi-account.md](specs/github-multi-account.md)).
 - `specs/skills/` — One spec per skill, copied from [specs/skills/_TEMPLATE.md](specs/skills/_TEMPLATE.md) (pipeline: section 3c).
 - `skills/` — Skill idea inbox ([skills/IDEAS.md](skills/IDEAS.md)) and built pan-agent skills (`skills/<name>/SKILL.md`).
@@ -50,6 +51,7 @@
 - **2026-12-13 — `AGENTS.md` left unchanged until v1 (owner)**: its header still says "private repo", but it is
   the live rules text copied into the Desktop's global rules files. It gets fixed in the one planned v1 rewrite,
   not piecemeal.
+- **2026-12-13 — House standards moved from `ai-hero` (owner)**: Moved `docs/standards/` (`file-naming.md` and `line-endings.md`) from `grantbuildswithai-creator/ai-hero` into this repo so `agent-standards` is the single home for house rules while `ai-hero` focuses on teaching.
 
 ### Open questions (from the 2026-12-08 grill, run in Claude Code on the laptop)
 1. If public: which account owns it? The owner's rule from the same day says public projects go on the brand account, private on the personal one; `claude-global` is already a public repo on the personal account.
