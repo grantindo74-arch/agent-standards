@@ -60,8 +60,8 @@ Inspect `git status`, current branch/HEAD state, branch tracking status, diffs o
    - Confirm the repository is on a named branch.
    - If in **detached HEAD**, **stop immediately** and tell the user before committing or pushing.
 2. **Gate 2 — Workspace Tidiness, Secrets & Stray Files:**
-   - Inspect all modified and untracked file paths and diffs.
-   - **Stop and ask the user** if any secret or credential file (`.env`, private keys, tokens, credentials) or unintended/temporary/scratch file (debug logs, `.bak`, scratch artifacts) would be included.
+   - Inspect all modified and untracked file paths and diffs. Untracked files that are not ignored by `.gitignore` count, even if you do not plan to stage them.
+   - **Stop and ask the user before committing or pushing anything** if any secret or credential file (`.env`, private keys, tokens, credentials) or unintended/temporary/scratch file (debug logs, `.bak`, scratch artifacts) is **present** among those files. Leaving it out of the commit is not enough: without a `.gitignore` entry it can be committed by accident later. Files already ignored by `.gitignore` do not trigger this gate.
    - Note any background dev servers or local processes started during this session so you can remind the user to stop them.
 3. **Gate 3 — Public-Repo Privacy Check:**
    - Determine whether the remote repository is **public** (from repository metadata or project docs such as `AGENTS.md` / `DESIGN-PLAN.md`).

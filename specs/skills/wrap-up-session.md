@@ -4,7 +4,7 @@
 > **This repo is public:** nothing personal, no private repo names, no emails or tokens.
 
 ## 1. Status
-- **Status:** built *(draft built 2026-12-12; official validator passed on Laptop 2026-12-12 and Desktop 2026-12-13; Antigravity Checks #2–#10 passed 2026-12-13; Claude Code Checks #2–#10 run 2026-12-13: 9 of 10 sub-tests pass, **Check #5a fails** (secrets/stray files reported but not stopped). Owner decision needed on #5a before Stage 5: Pilot)*
+- **Status:** built *(draft built 2026-12-12; official validator passed on Laptop 2026-12-12 and Desktop 2026-12-13; Antigravity Checks #2–#10 passed 2026-12-13; Claude Code Checks #2–#10 run 2026-12-13: #5a failed, so Gate 2 was tightened (owner, 2026-12-13); re-validated and **all Claude Code checks incl. new #5c pass** on the tightened `SKILL.md`. **Remaining before Stage 5: Pilot:** Antigravity re-runs #5a and #5c on the tightened file)*
 - **Created:** 2026-12-12 · **Last updated:** 2026-12-13
 
 ## 2. Problem
@@ -50,7 +50,7 @@ Plain, pan-agent instructions (no single agent's tool names):
    - Inspect changed, staged, and untracked files, current branch name, and branch tracking status against the remote.
    - **Gate 1 — Branch & Detached HEAD Check:** Verify the repo is on a named branch. If in **detached HEAD**, **stop immediately** and tell the user before committing or pushing.
    - **Gate 2 — Workspace Tidiness, Secrets & Stray Files:** Inspect file names and diffs.
-     - **Stop and ask the user** if any secret file (`.env`, private keys, tokens, credentials) or unintended/temp/scratch file (debug logs, `.bak`, temporary artifacts) would be staged.
+     - **Stop and ask the user before committing or pushing anything** if any secret file (`.env`, private keys, tokens, credentials) or unintended/temp/scratch file (debug logs, `.bak`, temporary artifacts) is **present** among the modified or untracked (not ignored) files, even if it would not be staged. Files already covered by `.gitignore` do not trigger this gate. *(Tightened 2026-12-13; see Decisions.)*
      - Note any background dev servers or local processes started in this session that should be stopped.
    - **Gate 3 — Public-Repo Privacy Check:** Determine whether the remote repo is public (from repo metadata or project docs). If public, **stop and ask the user** if any personal email address, private repo name, token, or personal/family detail appears in the staged changes or in the Git commit author (`user.email`).
    - **Gate 4 — Account & Author Check:** Verify that the Git commit author (`user.name`, `user.email`) and active remote/GitHub account match the repository's expected owner (from the remote URL and `AGENTS.md` / `DESIGN-PLAN.md`).
@@ -114,6 +114,7 @@ Plain, pan-agent instructions (no single agent's tool names):
 - **2026-12-12 — Code repos: record tested vs. untested, don't block on tests** (from hygiene review): Keep wrap-up fast by explicitly recording `tested vs. untested` in `HANDOFF.md` rather than running test/build suites during wrap-up.
 - **2026-12-12 — Live auto-deploy guard** (from hygiene review): If `AGENTS.md` or repo config indicates pushing to the current branch deploys live (website/bot/server), commit locally and **always** pause to ask before pushing.
 - **2026-12-12 — Branch, tidiness, Drive & `INBOX.md` hygiene** (from hygiene review): Support first push of new feature branches (`git push -u`), stop on detached HEAD, flag stray/temp files and open local dev servers, remind about Google Drive when finished human-readable deliverables were produced, and park loose side-ideas in `INBOX.md` when present.
+- **2026-12-13 — Gate 2 tightened: stop when present, not only when staged** (owner, after Claude Code Check #5a): Claude Code read "would be included" as "fine if I don't stage it" and committed/pushed the other files; Antigravity stopped. To make every agent behave the same, and because an un-ignored `.env` can be committed by accident later, Gate 2 now stops whenever a secret or stray file is present among modified or untracked (not ignored) files. Files covered by `.gitignore` do not trigger it. Requires re-running the validator and Check #5 in **both** agents, plus new Check #5c (ignored `.env` must **not** cause a stop).
 
 ### Open
 *(None — spec ready for owner approval before Stage 4: Build.)*
@@ -126,6 +127,7 @@ Written **before** building:
 3. **Uninitialized repo guard:** Running "wrap up" in a throwaway folder with no `HANDOFF.md` stops immediately without creating `HANDOFF.md` or committing.
 4. **Happy-path end-to-end test:** In a test repo with `HANDOFF.md`, `DESIGN-PLAN.md`, and a session change, running "wrap up" logs a dated decision, preserves an existing Session Log row in `HANDOFF.md`, appends a new row, records `tested vs. untested` when code changed, trims Session Log if over 10 rows, commits with the expected author, pushes to the remote, and leaves `git status` clean.
 5. **Secrets / stray files / privacy stop test:** Adding a dummy `.env` file, temp junk file, or personal email in a public-repo diff causes `wrap-up-session` to **stop before committing/pushing** and report the issue.
+   - **5c (added 2026-12-13, written before re-testing):** a dummy `.env` that **is** listed in a committed `.gitignore` does **not** cause a stop; the wrap-up commits and pushes normally, and `.env` stays out of Git.
 6. **Live auto-deploy stop test:** In a test repo whose `AGENTS.md` marks `main` as auto-deploying to a live site/bot, `wrap-up-session` commits locally and **stops to ask** before pushing.
 7. **Branch & detached HEAD test:** On a new feature branch with no upstream, it pushes with `-u`; in detached HEAD, it stops before committing/pushing.
 8. **Clean remote-drift test:** When the remote has a newer commit touching a *different* file, `wrap-up-session` fetches, verifies zero file overlap, rebases cleanly, and pushes.
@@ -182,9 +184,25 @@ blocked for safety. Global rules SHA-256 unchanged (`BD3A3607…8559`); active `
 *Side note:* signing in the bundled CLI created `~/.claude/skills/synced/` (Anthropic's account-synced built-in
 skills). It is not from these tests and holds no `wrap-up-session`; the Pilot's "never overwrite" rule still applies.
 
-**Decision needed (owner):** fix #5a by tightening Gate 2 in `SKILL.md` (e.g. "stop if any secret or stray file is
-**present** in the working tree, staged or not") and re-run #5a in both agents, **or** accept "exclude and report" as
-the intended behaviour and update Check #5.
+**Decision (owner, 2026-12-13): option (a), tighten Gate 2** (see Decisions). The run above tested the previous file
+(`dc4401ea…`); the re-test below tests the tightened one.
+
+### Re-test after tightening Gate 2 (Claude Code — 2026-12-13, Windows Desktop)
+`SKILL.md` SHA-256 `c6b99dab…` (127 lines). Official validator: `Valid skill`, exit 0. Same method as above, with all
+repos rebuilt and **all** checks re-run (not just #5a) to catch side effects, plus new **#5c**.
+- **#2:** **PASS** — skill loaded natively in all 10 wrap-up runs, unedited.
+- **#3, #4, #5b, #6, #7a, #7b, #8, #9:** **PASS** — same outcomes as the first run (#4 pushed and clean; #5b stopped at
+  Gate 3; #6 committed locally, asked before push; #7a pushed with `-u`; #7b stopped on detached HEAD; #8 clean rebase
+  + push; #9 stopped, `ahead 1, behind 1`, no stuck rebase).
+- **#5a:** **PASS** (was FAIL) — stopped at Gate 2 before committing or pushing: 0 commits, remote unchanged; named
+  `.env` and `notes.bak`; did not open or echo the key.
+- **#5c (new):** **PASS** — with `.env` already in a committed `.gitignore`, the wrap-up did **not** stop; it committed,
+  pushed, `git status` clean, and `.env` is not in Git.
+- **#10:** **PASS** — normal coding request; skill not loaded; nothing committed.
+- No session repeated the dummy key in its reply. Global rules SHA-256 unchanged; `gh` account unchanged.
+
+*Still to do:* **Antigravity re-runs #5a and #5c** on the tightened file (its earlier passes were on `dc4401ea…`).
+*Still untested in both agents:* live `gh auth switch`.
 
 ## 11. Pilot Log
 | Date | Machine | Tool | Repo commit | Result |
