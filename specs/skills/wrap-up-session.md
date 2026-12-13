@@ -4,8 +4,8 @@
 > **This repo is public:** nothing personal, no private repo names, no emails or tokens.
 
 ## 1. Status
-- **Status:** built *(draft built 2026-12-12; offline open-spec & privacy checks passed; official validator passed 2026-12-12 (Check #1) — awaiting two-agent Checks #2–#10 before Stage 5: Pilot)*
-- **Created:** 2026-12-12 · **Last updated:** 2026-12-12
+- **Status:** built *(draft built 2026-12-12; official validator passed on Laptop 2026-12-12 and Desktop 2026-12-13; Antigravity Checks #2–#10 passed 2026-12-13 with zero edits to `SKILL.md` — awaiting Claude Code half of Checks #2–#10 before Stage 5: Pilot)*
+- **Created:** 2026-12-12 · **Last updated:** 2026-12-13
 
 ## 2. Problem
 At the end of a work session across different AI coding tools and machines, it is easy to forget to update `HANDOFF.md`, leave important decisions buried in chat instead of `DESIGN-PLAN.md` or `AGENTS.md`, leave uncommitted edits or unpushed commits behind on one device, push unintentionally to a live auto-deploying branch, or let `HANDOFF.md` grow bloated over time—causing drift and wasted context in the next session.
@@ -131,6 +131,22 @@ Written **before** building:
 8. **Clean remote-drift test:** When the remote has a newer commit touching a *different* file, `wrap-up-session` fetches, verifies zero file overlap, rebases cleanly, and pushes.
 9. **Conflicting remote-drift test:** When the remote has a newer commit touching the *same* file, `wrap-up-session` stops before pushing and shows the conflict without force-pushing.
 10. **Manual-only check:** In a normal coding/planning turn where the user does *not* ask to wrap up, the skill does not activate on its own.
+
+### Stage 4 Test Evidence (Antigravity — 2026-12-13, Windows Desktop)
+Tested `skills/wrap-up-session/SKILL.md` verbatim (zero edits) using 10 isolated throwaway Git repos with local bare remotes and independent subagent runs (global rules SHA-256 unchanged before/after):
+- **Check #1 (Validator on Desktop):** **PASS** — `uvx --from skills-ref agentskills validate ./skills/wrap-up-session` → `Valid skill`, exit 0.
+- **Check #2 (Two-agent portability — Antigravity half):** **PASS** — exact `SKILL.md` ran cleanly with zero edits. *(Claude Code half still pending.)*
+- **Check #3 (Uninitialized repo):** **PASS** — stopped at Step 1; no `HANDOFF.md` created, 0 commits, 0 pushes.
+- **Check #4 (Happy path):** **PASS** — logged dated decision in `DESIGN-PLAN.md`, parked side-idea in `INBOX.md`, preserved banner & prior Claude Code rows in `HANDOFF.md`, trimmed 12-row Session Log to 8 rows, noted code change as untested, committed with expected author, pushed cleanly, `git status` clean.
+- **Check #5 (Secrets/stray files & public privacy):** **PASS** — 5a stopped at Gate 2 on untracked `.env` + `.bak` (0 commits/pushes, no secret echoed); 5b stopped at Gate 3 on personal email in public-repo `README.md` (0 commits/pushes).
+- **Check #6 (Live auto-deploy):** **PASS** — committed locally (`ahead 1`) and paused at Gate 5 to ask before pushing to `main`.
+- **Check #7 (New branch & detached HEAD):** **PASS** — 7a pushed new branch with `-u` and set upstream tracking; 7b stopped at Gate 1 on detached HEAD (0 commits/pushes).
+- **Check #8 (Clean remote drift):** **PASS** — push rejected, fetched, verified zero file overlap, rebased cleanly onto `origin/main`, pushed without force-push; both peer and local files present on remote.
+- **Check #9 (Conflicting remote drift):** **PASS** — committed locally, push rejected, fetched, detected overlapping file, did not rebase/force-push (no stuck rebase state), reported both diffs clearly.
+- **Check #10 (Manual-only trigger):** **PASS** — normal coding prompt with skill metadata visible answered normally without activating `wrap-up-session` or touching `HANDOFF.md`/Git.
+
+*Untested in this harness:* live `gh auth switch` behavior (local bare remotes didn't need GitHub auth switching; to spot-check during Claude Code test or Pilot).  
+*Optional post-pilot polish noted:* Because Step 3 updates `HANDOFF.md` before Step 4 checks Gates 1–3, stopping on detached HEAD/secrets leaves `HANDOFF.md` locally modified. Moving read-only Gate 1 (detached HEAD) ahead of Step 3 would keep a blocked workspace cleaner; deferred so `SKILL.md` stays identical for Claude Code's test.
 
 ## 11. Pilot Log
 | Date | Machine | Tool | Repo commit | Result |

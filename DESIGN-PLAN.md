@@ -178,10 +178,12 @@ Each skill's spec carries a **Status** line: `idea → grilled → spec'd → bu
 
 ### Open questions
 1. ~~Which agents can run `skills-ref` (it needs Python)? Install it where, and is a one-time install OK?~~
-   **Answered 2026-12-12 (Laptop):** no install needed. Any agent with a shell, Python and `uv` can run
+   **Answered 2026-12-12 (Laptop) & 2026-12-13 (Desktop):** no install needed. Any agent with a shell, Python and `uv` can run
    `uvx --from skills-ref agentskills validate ./skills/<name>`; `uvx` uses a throwaway environment.
-   Still to check on the Desktop and the VM.
-2. User-level skill folders for Antigravity and Codex (to verify from their docs).
+   Verified passing on Laptop (2026-12-12) and Desktop (2026-12-13); still to check on the VM.
+2. User-level skill folders for Antigravity and Codex (to verify from their docs):
+   - **Antigravity (verified 2026-12-13 from built-in customization guide):** `~/.gemini/config/skills/<name>/SKILL.md` (workspace skills: `.agents/skills/<name>/SKILL.md`).
+   - **Codex:** still to verify from OpenAI's docs.
 3. How the v1 launch will turn piloted copies into the shared library (link, copy, or plugin), alongside the existing open question on how Claude Code reads `.agents/skills/`.
 
 ---
