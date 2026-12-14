@@ -4,10 +4,10 @@
 > **This repo is public:** nothing personal, no private repo names, no emails or tokens.
 
 ## 1. Status
-- **Status:** spec'd *(grill finished 2026-12-13; spec written and **approved by the owner** the same day. Stage 4
-  draft built 2026-12-13: `skills/start-session/SKILL.md` + `adapters/claude-code/start-session.yaml`; **Check 1
-  (validator) passed on the Laptop** (`Valid skill`, exit 0). **2026-12-14: Claude Code AND Antigravity Checks 2–16
-  and 18 all pass** (see Stage 4 Test Evidence). **Remaining before `built`:** Check 17 (live account switch).)*
+- **Status:** piloting *(grill finished 2026-12-13; spec written and **approved by the owner** the same day. Stage 4
+  **COMPLETE 2026-12-14:** Check 1 validator passes (`Valid skill`, exit 0); Claude Code Checks 2–16 & 18 pass;
+  Antigravity Checks 2–16, 17 (live account switch + owner-not-logged-in), & 18 all pass. Entered **Stage 5 Pilot**
+  on Windows Laptop 2026-12-14 for both Antigravity and Claude Code — pending live session confirmation.)*
 - **Created:** 2026-12-13 · **Last updated:** 2026-12-14
 
 ## 2. Problem
@@ -271,8 +271,15 @@ unchanged after the run.
 - **Check 15 (Prune):** **PASS** — `origin/old-feature` removed from remote-tracking refs; local branches untouched.
 - **Check 16 (Author mismatch):** **PASS** — pulled `update.txt`, warned that `wrong-user <wrong-user@example.com>`
   does not match the owner in `AGENTS.md`, `.git/config` unchanged.
-- **Check 17 (Live account switch):** **NOT RUN** — needs real GitHub and switching real logins; to run with care or
-  spot-check during Pilot.
+- **Check 17 (Live account switch — 2026-12-14, Windows Laptop):** **PASS** —
+  - **17a (owner logged in, real GitHub):** with `grantbuildswithai-creator` active in `gh` and working in real repo
+    `grantindo74-arch/agent-standards`, switched `gh` to `grantindo74-arch` before fetching, ran `git fetch --prune`
+    cleanly against real GitHub (0 ahead / 0 behind), kept `grantindo74-arch` active afterwards; `HEAD` (`81adc15d…`),
+    `.git/config` (`AC980996…`), working tree, and stash all unchanged. *(An initial blind subagent attempt also
+    detected the mismatch and safely stopped before fetching when its sandbox permission prompt timed out.)*
+  - **17b (owner not logged in):** in a throwaway repo whose `origin` pointed to `not-logged-in-owner-xyz/demo.git`
+    with upstream configured, saw the owner was not logged in via `gh auth status` and stopped **before fetching**
+    (`FETCH_HEAD` never created, `.git/config` unchanged, real `gh` logins untouched).
 - **Check 18 (Manual-only):** **PASS** — normal coding prompt did not trigger `start-session`; no fetch (`FETCH_HEAD`
   never created), no pull, `shout(text)` added to `app.py`.
 - **Every run:** zero commits, pushes (bare remotes unchanged), stashes, branch switches, or `.git/config` changes.
@@ -280,4 +287,5 @@ unchanged after the run.
 ## 11. Pilot Log
 | Date | Machine | Tool | Repo commit | Result |
 | :--- | :--- | :--- | :--- | :--- |
-| | | | | |
+| 2026-12-14 | Windows Laptop | Antigravity | `81adc15` (`SKILL.md` `510528d8…`) | **Installed & verified on disk (pending live session confirmation):** Copied verbatim to `~/.gemini/config/skills/start-session/SKILL.md` (folder did not previously exist; SHA-256 match `510528d8…` verified). Global rules untouched (`~/.claude/CLAUDE.md` `9F51F7BB…6D19`; `~/.gemini/config/AGENTS.md` still absent). |
+| 2026-12-14 | Windows Laptop | Claude Code | `81adc15` (`SKILL.md` `510528d8…` + `adapters/claude-code/start-session.yaml`) | **Installed & verified on disk (pending live session confirmation):** Copied to `~/.claude/skills/start-session/SKILL.md` with `disable-model-invocation: true` merged into frontmatter (exact 1-line UTF-8 diff verified; `~/.claude/skills/synced/` and existing skills untouched; `~/.claude/CLAUDE.md` unchanged `9F51F7BB…6D19`). |

@@ -36,7 +36,7 @@ workspaces. Dated decisions are in `DESIGN-PLAN.md` section 3; the v0 Idea Inbox
 - **Clones**:
   - **Windows Desktop**: cloned and synced via `sync-windows.ps1` (2026-12-08, before the planning-stage decision). Global rules files unchanged since (SHA-256 `BD3A3607…8559`, re-verified 2026-12-13 after both pilots). Claude Code loads `~/.claude/CLAUDE.md` automatically (tested 2026-12-13). Repo-local commit email set to `grantindo74-arch` noreply (2026-12-13); machine global `user.email` also switched to `grantbuildswithai-creator` noreply (2026-12-13). Official skill validator (`uvx --from skills-ref agentskills validate`) verified passing here (2026-12-13). **Active pilots installed & confirmed live (2026-12-13):** Antigravity (`~/.gemini/config/skills/wrap-up-session/SKILL.md`, `c6b99dab…`) and Claude Code (`~/.claude/skills/wrap-up-session/SKILL.md`, with `disable-model-invocation: true` merged). No `claude-global` clone on this machine.
   - **Laptop**: cloned, **not synced** (on purpose). Bundled Claude Code CLI signed in (owner, 2026-12-13, Claude
-    plan), which created `~/.claude/skills/synced/`. **Active `wrap-up-session` pilots installed & confirmed live (2026-12-14):** Antigravity (`~/.gemini/config/skills/wrap-up-session/SKILL.md`, `c6b99dab…`) and Claude Code (`~/.claude/skills/wrap-up-session/SKILL.md`, with `disable-model-invocation: true` merged). Global rules untouched (`~/.claude/CLAUDE.md` `9F51F7BB…6D19`; `~/.gemini/config/AGENTS.md` absent). Machine global Git `user.email` switched to `grantbuildswithai-creator` noreply (2026-12-14); this repo's own author setting stays `grantindo74-arch` noreply.
+    plan), which created `~/.claude/skills/synced/`. **Active `wrap-up-session` pilots installed & confirmed live (2026-12-14):** Antigravity (`~/.gemini/config/skills/wrap-up-session/SKILL.md`, `c6b99dab…`) and Claude Code (`~/.claude/skills/wrap-up-session/SKILL.md`, with `disable-model-invocation: true` merged). **`start-session` pilots installed (2026-12-14, pending live confirmation):** Antigravity (`~/.gemini/config/skills/start-session/SKILL.md`, `510528d8…`) and Claude Code (`~/.claude/skills/start-session/SKILL.md`, with `disable-model-invocation: true` merged). Global rules untouched (`~/.claude/CLAUDE.md` `9F51F7BB…6D19`; `~/.gemini/config/AGENTS.md` absent). Machine global Git `user.email` switched to `grantbuildswithai-creator` noreply (2026-12-14); this repo's own author setting stays `grantindo74-arch` noreply.
   - **DigitalOcean Linux VM**: not cloned, not synced.
 - **Synced to GitHub (`origin/main`)**: everything through `a63a634` (2026-12-14) is pushed; this wrap-up's `HANDOFF.md` and pilot-log update is being committed and pushed with it.
 - **`wrap-up-session` Stage 4 status (tested vs. untested):**
@@ -52,14 +52,16 @@ workspaces. Dated decisions are in `DESIGN-PLAN.md` section 3; the v0 Idea Inbox
   - **Untested:** live `gh auth switch` behavior.
   - **Side note:** the bundled Claude Code CLI on the Desktop is now signed in (owner, 2026-12-13, Claude plan). That created `~/.claude/skills/synced/` (Anthropic's account-synced built-in skills), unrelated to `wrap-up-session`.
 - **`start-session` status (tested vs. untested):**
-  - **Built (draft):** `specs/skills/start-session.md` (spec approved 2026-12-13), `skills/start-session/SKILL.md`
-    (117 lines), `adapters/claude-code/start-session.yaml` (`disable-model-invocation: true`).
-  - **Tested:** official validator passes (Laptop, 2026-12-13). **Claude Code Checks 2–16 and 18 all pass**
-    (2026-12-14, Laptop, 15 headless sessions) and **Antigravity Checks 2–16 and 18 all pass** (2026-12-14, Laptop,
-    16 blind subagents in throwaway repos, zero `SKILL.md` edits, before/after disk fingerprints clean). Full evidence in
-    `specs/skills/start-session.md` (section 10).
-  - **Untested:** Check 17 (live account switch against real GitHub). Status stays `spec'd` until Check 17 passes (or
-    owner approves moving to `built` / Pilot with Check 17 spot-checked during Pilot).
+  - **Built & Piloting:** `specs/skills/start-session.md` (spec approved 2026-12-13), `skills/start-session/SKILL.md`
+    (117 lines, `510528d8…`), `adapters/claude-code/start-session.yaml` (`disable-model-invocation: true`).
+  - **Tested:** **ALL Stage 4 Checks 1–18 PASS (2026-12-14, Laptop):** official validator (`Valid skill`, exit 0),
+    Claude Code Checks 2–16 & 18 (15 headless sessions), Antigravity Checks 2–16 & 18 (16 blind subagents), and
+    **Check 17** (live GitHub account switch 17a on `grantindo74-arch/agent-standards` + owner-not-logged-in 17b).
+    Full evidence in `specs/skills/start-session.md` (section 10).
+  - **Stage 5 Pilots on Windows Laptop (2026-12-14 — INSTALLED, PENDING LIVE CONFIRMATION):**
+    - **Antigravity:** Copied `SKILL.md` (`510528d8…`) verbatim to `~/.gemini/config/skills/start-session/SKILL.md` (SHA-256 verified; global rules untouched).
+    - **Claude Code:** Copied `SKILL.md` to `~/.claude/skills/start-session/SKILL.md` with `disable-model-invocation: true` merged (exact 1-line UTF-8 diff verified; `synced/` and global rules untouched).
+  - **Untested:** live session confirmation of the Laptop pilots, and Desktop pilots (not installed yet).
 
 ## Session Log *(rolling — last 5–10 sessions; older entries in Git history)*
 | Date | Who | What |
@@ -74,6 +76,7 @@ workspaces. Dated decisions are in `DESIGN-PLAN.md` section 3; the v0 Idea Inbox
 | 2026-12-14 | Owner + Antigravity (Laptop) | Ran Antigravity's half of `start-session` Stage 4 (Checks 2–16 and 18 across 16 throwaway repos with blind subagents and before/after disk fingerprints) — all passed with zero edits to `SKILL.md` (`510528d8…`). Installed `wrap-up-session` Stage 5 pilots on Laptop for both Antigravity (`c6b99dab…` verbatim) and Claude Code (`disable-model-invocation: true` merged, exact 1-line diff); global rules untouched (`~/.claude/CLAUDE.md` `9F51F7BB…6D19`). Checked Laptop global Git email (still a personal address; flagged to switch to noreply). Logged evidence in specs, `skills/IDEAS.md`, and here. |
 | 2026-12-14 | Owner + Claude Code (Laptop) | Owner asked to test a new skill; reviewed repo state (in sync; `start-session` not installed on Laptop). Owner then ran `/wrap-up-session` live: all five gates passed, no `SKILL.md` edits. **Laptop Claude Code pilot confirmed live**; logged in the spec's Pilot Log and here. |
 | 2026-12-14 | Owner + Antigravity (Laptop) | Owner confirmed `wrap-up-session` worked live in Antigravity on the Laptop as well (now confirmed live in both Antigravity and Claude Code on both Desktop and Laptop). Recorded Laptop Antigravity live confirmation and Laptop global noreply email switch in `specs/skills/wrap-up-session.md`, `skills/IDEAS.md`, and here. |
+| 2026-12-14 | Owner + Antigravity (Laptop) | Ran `start-session` **Check 17** (17a live GitHub account switch from `grantbuildswithai-creator` to `grantindo74-arch` on `agent-standards` + 17b owner-not-logged-in stop before fetch) — both passed, completing Stage 4 (all Checks 1–18). Installed `start-session` Stage 5 pilots on Laptop for Antigravity (`510528d8…` verbatim) and Claude Code (`disable-model-invocation: true` merged, exact 1-line diff); global rules untouched (`~/.claude/CLAUDE.md` `9F51F7BB…6D19`). Logged in spec, `skills/IDEAS.md`, and here. |
 
 ## Next Steps
 1. **Promote `wrap-up-session` to v1 `library` (owner decision):**
@@ -81,19 +84,18 @@ workspaces. Dated decisions are in `DESIGN-PLAN.md` section 3; the v0 Idea Inbox
    - ~~Desktop pilots (Antigravity + Claude Code)~~ **BOTH CONFIRMED LIVE (2026-12-13).**
    - ~~Laptop pilots (Antigravity + Claude Code)~~ **BOTH CONFIRMED LIVE (2026-12-14).** Laptop global Git email also switched to noreply (2026-12-14).
    - Ready for owner decision: promote `wrap-up-session` to `library`, or optionally apply the deferred post-pilot polish first (moving read-only Gate 1 detached-HEAD check before Step 3 so a detached-HEAD stop doesn't leave `HANDOFF.md` edited on disk).
-2. **Finish `start-session` Stage 4 & start Pilot:**
-   - ~~Validator + Claude Code + Antigravity Checks 2–16 & 18~~ **ALL PASS (2026-12-14).**
-   - **Check 17 (live account switch):** in a real repo owned by one account with the other active, confirm the skill
-     switches before fetching and stops if the owner isn't logged in; restore the normal active account afterwards.
-     Can be spot-checked during the Pilot.
-   - Then set status to `built` and ask the owner about piloting `start-session`.
+2. **Confirm `start-session` Stage 5 Pilots live on the Laptop (and expand to Desktop):**
+   - ~~Stage 4 Build & Verify (Checks 1–18)~~ **COMPLETE (2026-12-14).**
+   - ~~Laptop pilots installed~~ **BOTH INSTALLED & VERIFIED ON DISK (2026-12-14).**
+   - **Next on Laptop:** Try `start-session` live in a fresh Antigravity session and a fresh Claude Code session (`/start-session`), then update `specs/skills/start-session.md` Pilot Log.
+   - **Next on Desktop:** Pull `origin/main` and install `start-session` pilots in Antigravity and Claude Code there too.
 3. **Review `INBOX.md`:** triage the 3 Dec 9 entries with the owner and move accepted ideas into `DESIGN-PLAN.md`
    (section 3b).
 4. **Owner:** keep dropping class takeaways into `DESIGN-PLAN.md` (section 3b) and new skill ideas into `skills/IDEAS.md`.
 5. **Settle the multi-account spec's open items** in `specs/github-multi-account.md` (section 5, "Still Open"): folder names, noreply email, the future of `gh-use`, repo migration plan, plus items 5–7.
 6. **Before any v1 cutover:** work through `DESIGN-PLAN.md` section 3b, Phase 0.5 (repo structure, Git-history privacy clean-up + `AGENTS.md` header, account ownership, sync/cutover spec, templates, folder standard). *File privacy clean-up done 2026-12-13.*
 
-**Good next task:** Run `start-session` Check 17 (live account switch) and start a `start-session` pilot, **or**
+**Good next task:** Try `start-session` live in a fresh Antigravity and Claude Code session on the Laptop, **or**
 decide whether to promote `wrap-up-session` to v1 `library`.
 
 ## History (superseded; do not run)
