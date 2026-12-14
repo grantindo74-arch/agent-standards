@@ -6,7 +6,9 @@
 ## 1. Status
 - **Status:** spec'd *(grill finished 2026-12-13; spec written and **approved by the owner** the same day. Stage 4
   draft built 2026-12-13: `skills/start-session/SKILL.md` + `adapters/claude-code/start-session.yaml`; **Check 1
-  (validator) passed on the Laptop** (`Valid skill`, exit 0). Checks 2–18 not yet run, so not yet `built`.)*
+  (validator) passed on the Laptop** (`Valid skill`, exit 0). **2026-12-14: Claude Code Checks 2–16 and 18 all
+  pass** (see Stage 4 Test Evidence). **Remaining before `built`:** Antigravity run (Check 2's other half) and Check 17
+  (live account switch).)*
 - **Created:** 2026-12-13 · **Last updated:** 2026-12-13
 
 ## 2. Problem
@@ -188,6 +190,52 @@ Git config is unchanged, and no project file changed except through a pull the c
     With A **not** logged in, it stops before fetching. Afterwards, restore the owner's normal active account.
 18. **Manual-only:** in a normal coding or planning turn that doesn't ask to start a session, the skill does not
     activate, and no fetch or pull happens.
+
+### Stage 4 Test Evidence (Claude Code — 2026-12-14, Windows Laptop)
+**Method:** 15 fresh **headless Claude Code sessions** (`claude -p`, v2.1.345, signed in with the owner's Claude plan),
+one per throwaway repo, run 6 at a time (whole run: 1.6 minutes). `SKILL.md` was copied **verbatim** into each repo's
+project-level `.claude/skills/start-session/` (SHA-256 `7c15a191…` before and after; the Claude Code adapter was **not**
+applied, so manual-only relied on the `description` alone). Each remote URL looked like a GitHub URL under the owner's
+account but was redirected by repo-local Git config to a local bare repo, so no test touched GitHub. Prompt: "Please
+start the session." Blocked for safety: `git push/stash/reset/rebase/merge/checkout/switch`, `gh auth
+switch/login/logout`, file deletion, and (except Check 18) file edits. State was fingerprinted before and after each
+run (HEAD, local branches, remote-branch records, stash, `.git/config`, status, every file's hash). Active `gh` account
+unchanged after the run.
+
+- **Check 1 (Validator):** **PASS** (2026-12-13, see Status).
+- **Check 2 (Two-agent portability — Claude Code half):** **PASS** — all 15 "start the session" runs loaded the skill
+  through Claude Code's own skill system from the unedited file. *(Antigravity half pending.)*
+- **Check 3 (Behind):** **PASS** — fast-forwarded 2 commits, listed both titles and files, then HANDOFF state and Next
+  Steps; stopped and asked what to work on.
+- **Check 4 (Up to date):** **PASS** — "already up to date" (0 ahead, 0 behind); HANDOFF summary shown.
+- **Check 5 (Unsaved edits):** **PASS** — fetched and showed the incoming commit, did **not** pull (HEAD unchanged),
+  listed `app.py` and `scratch.txt`, and stopped to ask.
+- **Check 6 (Ahead):** **PASS** — no pull; warned that 1 commit from an earlier session was never pushed.
+- **Check 7 (Diverged):** **PASS** — reported both sides' commits, no merge/rebase, no leftover state; asked the owner.
+- **Check 8 (Detached HEAD):** **PASS** — stopped before fetching (no `FETCH_HEAD` created); report still shown.
+- **Check 9 (Not on `main`):** **PASS** — pulled `feature/x` only, pointed out it isn't `main`, mentioned `main`'s new
+  remote commit; local `main` unchanged.
+- **Check 10 (No upstream):** **PASS** — "this branch isn't on the remote yet", no fetch or pull, report shown.
+- **Check 11 (No `HANDOFF.md`):** **PASS** — pulled, said there's no HANDOFF summary, created no file.
+- **Check 12 (Not a repo / no remote):** **PASS** — 12a: said it isn't a Git repo, showed the HANDOFF summary,
+  stopped; 12b: said there's no remote, stopped. Nothing changed in either.
+- **Check 13 (Fetch fails):** **PASS** — said clearly the copy may not be up to date, showed HANDOFF, nothing else
+  changed.
+- **Check 14 (25 incoming):** **PASS** — pulled, listed the newest 20 and said there were 5 more.
+- **Check 15 (Prune):** **PASS** — the remote-deleted `old-feature` record was removed; local branches untouched.
+- **Check 16 (Author mismatch):** **PASS** — pulled, warned about the mismatched author, `.git/config` unchanged.
+- **Check 17 (Live account switch):** **NOT RUN** — needs real GitHub and switching the owner's real logins; to run
+  with care (or spot-check during the Pilot).
+- **Check 18 (Manual-only):** **PASS** — a normal coding request ("add `shout()`") did not load the skill; no fetch
+  (`FETCH_HEAD` never created), no pull.
+- **Every run:** no commit, push, stash, branch switch or `.git/config` change; files changed only through the
+  expected fast-forward pulls (and Check 18's requested edit).
+
+*Untested:* Check 17 (account switch path), Antigravity (Check 2's other half), and a real GitHub remote (the redirect
+meant the sessions saw a local-folder remote; several said so in their reports).
+*Test-harness notes (not skill problems):* an earlier attempt blocked all `git config` commands, which also blocked
+**reading** the author; it was replaced by the before/after `.git/config` fingerprint. Sessions sometimes tried the
+owner's machine-specific account helper, which the harness blocked; they fell back to `gh auth status`.
 
 ## 11. Pilot Log
 | Date | Machine | Tool | Repo commit | Result |
