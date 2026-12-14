@@ -6,8 +6,8 @@
 ## 1. Status
 - **Status:** piloting *(grill finished 2026-12-13; spec written and **approved by the owner** the same day. Stage 4
   **COMPLETE 2026-12-14:** Check 1 validator passes (`Valid skill`, exit 0); Claude Code Checks 2–16 & 18 pass;
-  Antigravity Checks 2–16, 17 (live account switch + owner-not-logged-in), & 18 all pass. Entered **Stage 5 Pilot**
-  on Windows Laptop 2026-12-14 for both Antigravity and Claude Code — pending live session confirmation.)*
+  Antigravity Checks 2–16, 17 (live account switch + owner-not-logged-in), & 18 all pass. **Stage 5 Pilots on Windows
+  Laptop BOTH CONFIRMED LIVE (2026-12-14)** in Antigravity and Claude Code; Desktop pilots next.)*
 - **Created:** 2026-12-13 · **Last updated:** 2026-12-14
 
 ## 2. Problem
@@ -287,5 +287,5 @@ unchanged after the run.
 ## 11. Pilot Log
 | Date | Machine | Tool | Repo commit | Result |
 | :--- | :--- | :--- | :--- | :--- |
-| 2026-12-14 | Windows Laptop | Antigravity | `81adc15` (`SKILL.md` `510528d8…`) | **Installed & verified on disk (pending live session confirmation):** Copied verbatim to `~/.gemini/config/skills/start-session/SKILL.md` (folder did not previously exist; SHA-256 match `510528d8…` verified). Global rules untouched (`~/.claude/CLAUDE.md` `9F51F7BB…6D19`; `~/.gemini/config/AGENTS.md` still absent). |
-| 2026-12-14 | Windows Laptop | Claude Code | `81adc15` (`SKILL.md` `510528d8…` + `adapters/claude-code/start-session.yaml`) | **Installed & verified on disk (pending live session confirmation):** Copied to `~/.claude/skills/start-session/SKILL.md` with `disable-model-invocation: true` merged into frontmatter (exact 1-line UTF-8 diff verified; `~/.claude/skills/synced/` and existing skills untouched; `~/.claude/CLAUDE.md` unchanged `9F51F7BB…6D19`). |
+| 2026-12-14 | Windows Laptop | Antigravity | `81adc15` (`SKILL.md` `510528d8…`) | **Installed & confirmed live (2026-12-14):** Copied verbatim to `~/.gemini/config/skills/start-session/SKILL.md` (folder did not previously exist; SHA-256 match `510528d8…` verified). Global rules untouched (`~/.claude/CLAUDE.md` `9F51F7BB…6D19`; `~/.gemini/config/AGENTS.md` still absent). **Owner confirmed it worked live in Antigravity on the Laptop (2026-12-14).** |
+| 2026-12-14 | Windows Laptop | Claude Code | `81adc15` (`SKILL.md` `510528d8…` + `adapters/claude-code/start-session.yaml`) | **Installed & confirmed live (2026-12-14):** Copied to `~/.claude/skills/start-session/SKILL.md` with `disable-model-invocation: true` merged into frontmatter (exact 1-line UTF-8 diff verified; `~/.claude/skills/synced/` and existing skills untouched; `~/.claude/CLAUDE.md` unchanged `9F51F7BB…6D19`). **Owner confirmed it worked live in Claude Code on the Laptop (2026-12-14).** |
