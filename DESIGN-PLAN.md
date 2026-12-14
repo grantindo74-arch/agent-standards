@@ -52,6 +52,10 @@
   the live rules text copied into the Desktop's global rules files. It gets fixed in the one planned v1 rewrite,
   not piecemeal.
 - **2026-12-13 — House standards moved from `ai-hero` (owner)**: Moved `docs/standards/` (`file-naming.md` and `line-endings.md`) from `grantbuildswithai-creator/ai-hero` into this repo so `agent-standards` is the single home for house rules while `ai-hero` focuses on teaching.
+- **2026-12-13 — `start-session` skill approved (owner)**: The opening partner of `wrap-up-session` (fetch, show
+  what's new, fast-forward pull only when safe, switch to the repo owner's account if needed, report `HANDOFF.md`
+  Next Steps). Grilled and spec approved the same day; all grill decisions are dated in
+  [specs/skills/start-session.md](specs/skills/start-session.md). Claude Code checks passed 2026-12-14.
 
 ### Open questions (from the 2026-12-08 grill, run in Claude Code on the laptop)
 1. If public: which account owns it? The owner's rule from the same day says public projects go on the brand account, private on the personal one; `claude-global` is already a public repo on the personal account.
