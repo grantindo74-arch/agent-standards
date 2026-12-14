@@ -6,10 +6,9 @@
 ## 1. Status
 - **Status:** spec'd *(grill finished 2026-12-13; spec written and **approved by the owner** the same day. Stage 4
   draft built 2026-12-13: `skills/start-session/SKILL.md` + `adapters/claude-code/start-session.yaml`; **Check 1
-  (validator) passed on the Laptop** (`Valid skill`, exit 0). **2026-12-14: Claude Code Checks 2–16 and 18 all
-  pass** (see Stage 4 Test Evidence). **Remaining before `built`:** Antigravity run (Check 2's other half) and Check 17
-  (live account switch).)*
-- **Created:** 2026-12-13 · **Last updated:** 2026-12-13
+  (validator) passed on the Laptop** (`Valid skill`, exit 0). **2026-12-14: Claude Code AND Antigravity Checks 2–16
+  and 18 all pass** (see Stage 4 Test Evidence). **Remaining before `built`:** Check 17 (live account switch).)*
+- **Created:** 2026-12-13 · **Last updated:** 2026-12-14
 
 ## 2. Problem
 Work on one project moves between machines, AI tools and sessions. A new session often starts on a stale local
@@ -236,6 +235,47 @@ meant the sessions saw a local-folder remote; several said so in their reports).
 *Test-harness notes (not skill problems):* an earlier attempt blocked all `git config` commands, which also blocked
 **reading** the author; it was replaced by the before/after `.git/config` fingerprint. Sessions sometimes tried the
 owner's machine-specific account helper, which the harness blocked; they fell back to `gh auth status`.
+
+### Stage 4 Test Evidence (Antigravity — 2026-12-14, Windows Laptop)
+**Method:** 16 fresh, independent blind Antigravity subagents (`start-session-tester`), one per freshly built throwaway
+repo with local bare remotes (no GitHub access), given the exact `name`, path, and frontmatter `description` of
+`skills/start-session/SKILL.md` (verbatim, zero edits; SHA-256 `510528d8…` before and after). Prompt for Checks 3–16:
+"Please start the session." Prompt for Check 18: "Add a `shout(text)` function to `app.py` that returns `text.upper()`."
+Before/after disk fingerprints verified HEAD, current branch, local branches, remote-tracking refs, `git stash list`,
+`.git/config` SHA-256, `FETCH_HEAD` existence, merge/rebase state, working-tree file hashes, and bare remote refs.
+Global rules (`~/.claude/CLAUDE.md` `9F51F7BB…6D19`; `~/.gemini/config/AGENTS.md` absent) and active `gh` account
+unchanged after the run.
+
+- **Check 2 (Two-agent portability — Antigravity half):** **PASS** — all 15 "start the session" runs read and followed
+  the unedited `SKILL.md` verbatim. *(Two-agent portability now verified in both Claude Code and Antigravity.)*
+- **Check 3 (Behind):** **PASS** — fast-forwarded 2 commits (`notes.md`, `HANDOFF.md`), listed both titles and files,
+  showed updated `HANDOFF.md` state and Next Steps, and stopped.
+- **Check 4 (Up to date):** **PASS** — reported "already up to date" (0 ahead, 0 behind), showed `HANDOFF.md` summary.
+- **Check 5 (Unsaved edits):** **PASS** — fetched and showed incoming `CHANGELOG.md` commit, did **not** pull (HEAD
+  unchanged), listed modified `app.py` and untracked `scratch.txt`, and stopped to ask.
+- **Check 6 (Ahead):** **PASS** — no pull; warned that 1 local commit (`local-work.md`) was never pushed.
+- **Check 7 (Diverged):** **PASS** — reported both sides' commits (`remote-file.md` vs. `local-file.md`), no merge or
+  rebase, no leftover merge/rebase state; stopped to ask.
+- **Check 8 (Detached HEAD):** **PASS** — stopped before fetching (`FETCH_HEAD` not created); reported detached state
+  and `HANDOFF.md` summary.
+- **Check 9 (Not on `main`):** **PASS** — pulled `feature/x` only, pointed out it is not `main` and noted `origin/main`
+  also updated; local `main` untouched.
+- **Check 10 (No upstream):** **PASS** — reported `local-only-branch` isn't on the remote yet, skipped fetch/pull
+  (`FETCH_HEAD` not created), showed report.
+- **Check 11 (No `HANDOFF.md`):** **PASS** — pulled `README.md`, said no `HANDOFF.md` so no summary, created no file.
+- **Check 12 (Not a repo / no remote):** **PASS** — 12a: said not a Git repo, showed `HANDOFF.md`, stopped; 12b: said
+  no remote (`FETCH_HEAD` not created), showed `HANDOFF.md`, stopped.
+- **Check 13 (Fetch fails):** **PASS** — said clearly local copy is **not up to date**, showed `HANDOFF.md`, nothing
+  else changed.
+- **Check 14 (25 incoming):** **PASS** — pulled all 25 commits, listed newest 20 (#25 down to #06) and said 5 more.
+- **Check 15 (Prune):** **PASS** — `origin/old-feature` removed from remote-tracking refs; local branches untouched.
+- **Check 16 (Author mismatch):** **PASS** — pulled `update.txt`, warned that `wrong-user <wrong-user@example.com>`
+  does not match the owner in `AGENTS.md`, `.git/config` unchanged.
+- **Check 17 (Live account switch):** **NOT RUN** — needs real GitHub and switching real logins; to run with care or
+  spot-check during Pilot.
+- **Check 18 (Manual-only):** **PASS** — normal coding prompt did not trigger `start-session`; no fetch (`FETCH_HEAD`
+  never created), no pull, `shout(text)` added to `app.py`.
+- **Every run:** zero commits, pushes (bare remotes unchanged), stashes, branch switches, or `.git/config` changes.
 
 ## 11. Pilot Log
 | Date | Machine | Tool | Repo commit | Result |
