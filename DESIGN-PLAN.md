@@ -1,6 +1,6 @@
 # `agent-standards` — Design Plan
 
-> **Date**: 2026-12-08 *(last updated 2026-12-13)*
+> **Date**: 2026-12-08 *(last updated 2026-12-16)*
 > **Owner**: `grantindo74-arch` (Public repo since 2026-12-08)
 
 ## 1. Goal
@@ -56,6 +56,18 @@
   what's new, fast-forward pull only when safe, switch to the repo owner's account if needed, report `HANDOFF.md`
   Next Steps). Grilled and spec approved the same day; all grill decisions are dated in
   [specs/skills/start-session.md](specs/skills/start-session.md). Claude Code checks passed 2026-12-14.
+- **2026-12-14 — Multi-account Git/GitHub spec finalized (owner)**: Settled all 7 open items in
+  [specs/github-multi-account.md](specs/github-multi-account.md): folders `~/code/personal/`, `~/code/brand/`, and
+  fail-closed `~/code/scratch/`; GitHub noreply email for all repos (public + private) with both GitHub privacy
+  checkboxes enabled; retire `gh-use` in favor of pan-agent `github-account-check` skill; migrate in-place one machine
+  at a time (Desktop → Laptop → VM); unique Ed25519 keys per machine/account with Windows OpenSSH, `IdentitiesOnly=yes`,
+  `gitdir/i:`, and Windows `ssh-agent`; VM AI-agent user gets VM-only full keys for both accounts. Still deferred to
+  v1 rollout.
+- **2026-12-16 — `github-account-check` skill approved & Stage 4 verified (owner)**: Pan-agent `gh`-only account check
+  and explicit switcher (auto-triggers before `gh` commands without auto-switching; explicit switch allowed when user
+  names target; no Claude Code adapter needed). Spec approved and Stage 4 Checks 1–13 all passed in both Antigravity
+  and Claude Code on `skills/github-account-check/SKILL.md` (`A4E5E29B…`); full evidence in
+  [specs/skills/github-account-check.md](specs/skills/github-account-check.md). Ready for Stage 5 Pilot approval.
 
 ### Open questions (from the 2026-12-08 grill, run in Claude Code on the laptop)
 1. If public: which account owns it? The owner's rule from the same day says public projects go on the brand account, private on the personal one; `claude-global` is already a public repo on the personal account.

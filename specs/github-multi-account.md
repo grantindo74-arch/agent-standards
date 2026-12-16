@@ -1,7 +1,7 @@
 # Spec: Multi-Account Git & GitHub Workflow Across Devices
 
-> **Status:** Draft — v0 Planning (Option C approved in principle on 2026-12-08; deferred to v1 implementation — do not apply yet)  
-> **Created:** 2026-12-08  
+> **Status:** Approved — Ready for v1 Rollout (Option C approved 2026-12-08; all 7 open items settled 2026-12-14; deferred to v1 rollout — do not apply to live machines until owner approves rollout)  
+> **Created:** 2026-12-08 · **Last updated:** 2026-12-14  
 > **Visibility:** Public-safe (no personal emails, tokens, or private repo names)
 
 ---
@@ -17,13 +17,13 @@ Working across **two GitHub accounts** (a **personal** account and a **public br
 
 ---
 
-## 2. Current State (Known vs. Unknown as of 2026-12-08)
+## 2. Current State (Known vs. Unknown as of 2026-12-14)
 
 | Machine | Git Auth Method | Git Author Config | Switching Mechanism | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Windows Laptop** | HTTPS via `gh auth git-credential` | Global config flipped by `gh-use`; some repos have repo-local overrides (including GitHub noreply email) | Custom PowerShell helper (`gh-use.ps1` / `.cmd`) + Antigravity skill | **Known** (inspected) |
-| **Windows Desktop** | HTTPS via `gh auth git-credential` | Global default set to brand account; manual repo-local overrides for personal repos | Manual `gh auth switch` | **Documented** (not directly inspected in this session) |
-| **DigitalOcean Linux VM** | Unknown | Unknown | Unknown (PowerShell `gh-use` does not run on Linux) | **Unknown** (needs inspection) |
+| **Windows Laptop** | HTTPS via `gh auth git-credential` | Global default switched to brand noreply (2026-12-14); some repos have repo-local overrides (personal noreply) | Custom PowerShell helper (`gh-use.ps1` / `.cmd`) + `start-session`/`wrap-up-session` pilots | **Known** (inspected) |
+| **Windows Desktop** | HTTPS via `gh auth git-credential`; no `~/.ssh` yet; Windows OpenSSH installed, `ssh-agent` service `Disabled` | Global default set to brand noreply (2026-12-13); repo-local overrides for personal repos; flat `~/code/` (5 folders, no `personal/`/`brand/` yet) | Manual `gh auth switch` + `start-session`/`wrap-up-session` pilots (no `gh-use`) | **Known** (inspected 2026-12-14) |
+| **DigitalOcean Linux VM** | Unknown | Unknown | Unknown (PowerShell `gh-use` does not run on Linux) | **Unknown** (inspect before VM rollout) |
 
 ---
 
@@ -87,30 +87,37 @@ Use **Option B** (`includeIf` + SSH keys + noreply emails + fail-closed default)
 - **DigitalOcean VM scope:** The Linux VM needs access to **both** GitHub accounts (personal and brand), same as Desktop and Laptop.
 - **Choose identity by folder, not by repo owner:** Git can also pick the identity from the repo's GitHub owner (`includeIf "hasconfig:remote.*.url:..."`), which would avoid moving repos. The owner prefers the clear folder layout and is fine with migrating existing clones, so the folder-based `gitdir` rule stays.
 
-### Still Open (To Finalize Before v1 Build)
+### Decided (2026-12-14 — All 7 Open Items Settled by Owner)
 1. **Exact folder layout across all machines:**
-   - Confirm folder names (e.g., `~/code/personal/` and `~/code/brand/`), plus where scratch/class repos and shared-laptop workspaces live.
+   - `~/code/personal/` — personal GitHub account repos.
+   - `~/code/brand/` — public brand GitHub account repos.
+   - `~/code/scratch/` — experiments, throwaway tests, and non-Git folders (**fail-closed**: outside both account folders, so Git refuses to commit unless explicitly configured).
 2. **Commit email standard:**
-   - Confirm using GitHub's `users.noreply.github.com` email for both accounts so public repos never expose personal Gmail addresses.
+   - Use each account's GitHub **noreply** address (`<id>+<username>@users.noreply.github.com`) for **all** repos (both public and private).
+   - Enable GitHub's two email-privacy checkboxes on **both** accounts: *"Keep my email addresses private"* and *"Block command line pushes that expose my email"*.
 3. **Role of `gh-use` going forward:**
-   - Retire its `git config` mutation once `includeIf` handles Git, and design a slim cross-platform (`PowerShell` + `Bash`) `gh`-only check/switch helper + portable `SKILL.md`.
-4. **Repo migration plan:**
-   - Plan how to move existing local clones (Desktop, Laptop, VM) into the new folder layout and switch remotes to SSH without breaking scheduled pulls or active work.
-5. **Windows: use the system's OpenSSH, not Git's bundled copy** *(added 2026-12-08)*:
-   - Git for Windows ships its own `ssh`, which cannot see the Windows `ssh-agent` service (where passphrase-protected keys are loaded). On Windows, each account's `core.sshCommand` must call `C:/Windows/System32/OpenSSH/ssh.exe`. On Linux the default `ssh` is fine.
-   - *Evidence:* on the Laptop, `which ssh` inside Git Bash returns `/usr/bin/ssh` (Git's copy) and no `core.sshCommand` is set today.
-6. **Pin each account to its own key with `IdentitiesOnly=yes`** *(added 2026-12-08)*:
-   - Without it, SSH offers every key loaded in the agent, and GitHub logs in as whichever account matches first, bringing back the wrong-account bug this spec is meant to fix. Each `core.sshCommand` should look like `<ssh> -i <account key> -o IdentitiesOnly=yes`.
-   - *Status:* well-documented SSH behaviour; not yet tested on our machines.
-7. **Keys for background jobs and AI agents (non-interactive)** *(added 2026-12-08)*:
-   - Scheduled pulls and AI agents can't type a passphrase, so keys must be preloaded into each machine's `ssh-agent` (Windows: the OpenSSH agent service; Linux: decide how the agent starts at login).
-   - On the Linux VM the AI agent runs as its own unprivileged Linux user. Decide deliberately which user(s) hold which keys, and whether the agent's user gets push access to both accounts. This is a security choice, not just setup. Keep VM-specific details out of this public spec.
+   - **Retire `gh-use`** once Option C handles Git automatically (never mutate global `git config` again).
+   - Replace it with the pan-agent **`github-account-check`** skill (`skills/github-account-check/SKILL.md`), scoped strictly to `gh` CLI account checks/switches.
+4. **Repo migration plan (one machine at a time):**
+   - Rollout order: **Windows Desktop first → Windows Laptop → DigitalOcean Linux VM**.
+   - Per-machine procedure: pause any scheduled pulls first (Laptop/VM); verify `git status` is clean in each repo; move existing clones in place into `~/code/personal/` or `~/code/brand/` (and non-Git/experimental folders to `~/code/scratch/`); flip each remote URL to SSH (`git remote set-url origin git@github.com:<owner>/<repo>.git`); remove stale repo-local `user.name`/`user.email` overrides so `includeIf` is the single source of truth; test `git fetch` over SSH; re-enable scheduled pulls (updated to new paths).
+5. **SSH keys, Windows OpenSSH, and key pinning (Items 5 & 6):**
+   - Generate **unique Ed25519 keypairs per machine × per account** (`~/.ssh/id_ed25519_personal` and `~/.ssh/id_ed25519_brand` — never copy private keys across machines, so revoking one device on GitHub does not affect the others).
+   - On Windows, use `C:/Windows/System32/OpenSSH/ssh.exe` (not Git's bundled `ssh`) and case-insensitive `includeIf "gitdir/i:..."`. On Linux, use `ssh` and `includeIf "gitdir:..."`.
+   - Always pin the account's key with `-o IdentitiesOnly=yes` so SSH never tries another account's key from the agent:
+     - Windows: `sshCommand = C:/Windows/System32/OpenSSH/ssh.exe -i ~/.ssh/id_ed25519_<account> -o IdentitiesOnly=yes`
+     - Linux: `sshCommand = ssh -i ~/.ssh/id_ed25519_<account> -o IdentitiesOnly=yes`
+6. **Non-interactive unlock on Windows Desktop & Laptop (Item 7a):**
+   - Protect each Windows SSH key with a passphrase and load it **once** into the Windows `ssh-agent` service (set to `Automatic` startup). Windows stores it encrypted under the Windows login and auto-unlocks on login, so AI agents and background jobs never get passphrase prompts.
+7. **DigitalOcean Linux VM security boundary (Item 7b):**
+   - Give the VM's AI-agent Linux user its own **VM-only** full SSH keypairs for **both** accounts (matching Desktop/Laptop convenience). Accepted trade-off: higher blast radius if the VM agent is compromised, mitigated by VM-only keys that can be revoked individually on GitHub without affecting Desktop or Laptop. Exact Linux non-interactive unlock setup will be finalized during VM inspection (keeping VM-specific details out of this public spec).
+
+### Still Open
+*(None — spec is ready for v1 rollout planning when the owner gives the go-ahead. Only pre-rollout prerequisite for the VM is inspecting the VM's current Git/SSH state.)*
 
 ---
 
-## 6. Draft Pass/Fail Criteria (For Future v1 Implementation)
-
-*To be finalized before making any machine changes:*
+## 6. Pass/Fail Criteria (Finalized 2026-12-14 for v1 Implementation)
 
 1. **Automatic authorship:** Inside `~/code/personal/<repo>`, `git config user.email` returns the personal noreply email; inside `~/code/brand/<repo>`, it returns the brand noreply email—without running any switcher.
 2. **Fail-closed safety:** Inside a test repo outside both folders, `git commit` fails with an identity-not-configured message rather than silently committing under the wrong account.
