@@ -4,11 +4,11 @@
 > **This repo is public:** nothing personal, no private repo names, no emails or tokens.
 
 ## 1. Status
-- **Status:** built *(grill finished 2026-12-14; spec drafted 2026-12-14 and **approved by the owner 2026-12-16**.
+- **Status:** piloting *(grill finished 2026-12-14; spec drafted 2026-12-14 and **approved by the owner 2026-12-16**.
   **Stage 4 COMPLETE 2026-12-16 (Windows Desktop):** Check 1 official validator passes (`Valid skill`, exit 0);
   Antigravity Checks 2–12 pass (11 blind subagents); Claude Code Checks 2–12 pass (11 headless `claude -p` sessions,
-  v2.1.345, 0 denials); Check 13 live real-GitHub spot check passes — all on unedited `SKILL.md` `A4E5E29B…`. Ready for
-  owner approval of Stage 5 Pilot.)*
+  v2.1.345, 0 denials); Check 13 live real-GitHub spot check passes — all on unedited `SKILL.md` `A4E5E29B…`. **Stage 5
+  Pilots installed on Windows Desktop (2026-12-16)** in both Antigravity and Claude Code, awaiting live confirmation.)*
 - **Created:** 2026-12-14 · **Last updated:** 2026-12-16
 
 ## 2. Problem
@@ -155,9 +155,10 @@ Written **before** building. Run checks 3–12 in isolated throwaway folders/rep
   - **13b (Mode A explicit switch + restore):** switched cleanly via `gh auth switch --user grantindo74-arch`, verified active and staying switched via `gh auth status`, then restored `grantbuildswithai-creator` as active.
   - Before/after SHA-256 hashes confirmed `.git/config` (`5998965D…`), `SKILL.md` (`A4E5E29B…`), and both global rules files (`BD3A3607…8559`) were byte-for-byte unchanged.
 
-*Stage 4 complete in both Antigravity and Claude Code on `A4E5E29B…` (Checks 1–13 all pass). Untested: Stage 5 Pilots (not installed into user-level skill folders yet; awaiting owner approval).*
+*Stage 4 complete in both Antigravity and Claude Code on `A4E5E29B…` (Checks 1–13 all pass). Stage 5 Desktop pilots installed 2026-12-16 (awaiting live confirmation); Laptop pilots next.*
 
 ## 11. Pilot Log
 | Date | Machine | Tool | Repo commit | Result |
 | :--- | :--- | :--- | :--- | :--- |
-| | | | | |
+| 2026-12-16 | Windows Desktop | Antigravity | `d71e79e` (`SKILL.md` `A4E5E29B…`) | **Installed (2026-12-16, awaiting live confirmation):** Copied verbatim to `~/.gemini/config/skills/github-account-check/SKILL.md` (folder did not previously exist; exact SHA-256 match `A4E5E29B…` verified). Existing skills and global rules untouched (`~/.gemini/config/AGENTS.md` and `~/.claude/CLAUDE.md` both `BD3A3607…8559`). |
+| 2026-12-16 | Windows Desktop | Claude Code | `d71e79e` (`SKILL.md` `A4E5E29B…`, no adapter needed) | **Installed (2026-12-16, awaiting live confirmation):** Copied verbatim to `~/.claude/skills/github-account-check/SKILL.md` (folder did not previously exist; exact SHA-256 match `A4E5E29B…` verified; no adapter needed because auto-trigger before `gh` commands is intentional). `~/.claude/skills/synced/`, existing skills, and global rules untouched (`BD3A3607…8559`). |
