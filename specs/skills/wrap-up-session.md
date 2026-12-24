@@ -4,8 +4,8 @@
 > **This repo is public:** nothing personal, no private repo names, no emails or tokens.
 
 ## 1. Status
-- **Status:** piloting *(Stage 4 COMPLETE 2026-12-13 in both Claude Code and Antigravity on `c6b99dab…`; **Stage 5 Pilot CONFIRMED LIVE 2026-12-13** on Windows Desktop in **both** Antigravity and Claude Code — discovery, rollback, global-rules integrity, and real-world Gate 3/4 privacy catch all verified)*
-- **Created:** 2026-12-12 · **Last updated:** 2026-12-13
+- **Status:** library *(**promoted by the owner 2026-12-24**, unchanged at `c6b99dab…`; Stage 4 COMPLETE 2026-12-13 in both Claude Code and Antigravity on `c6b99dab…`; **Stage 5 Pilot CONFIRMED LIVE 2026-12-13** on Windows Desktop in **both** Antigravity and Claude Code — discovery, rollback, global-rules integrity, and real-world Gate 3/4 privacy catch all verified)*
+- **Created:** 2026-12-12 · **Last updated:** 2026-12-24
 
 ## 2. Problem
 At the end of a work session across different AI coding tools and machines, it is easy to forget to update `HANDOFF.md`, leave important decisions buried in chat instead of `DESIGN-PLAN.md` or `AGENTS.md`, leave uncommitted edits or unpushed commits behind on one device, push unintentionally to a live auto-deploying branch, or let `HANDOFF.md` grow bloated over time—causing drift and wasted context in the next session.
@@ -116,9 +116,10 @@ Plain, pan-agent instructions (no single agent's tool names):
 - **2026-12-12 — Branch, tidiness, Drive & `INBOX.md` hygiene** (from hygiene review): Support first push of new feature branches (`git push -u`), stop on detached HEAD, flag stray/temp files and open local dev servers, remind about Google Drive when finished human-readable deliverables were produced, and park loose side-ideas in `INBOX.md` when present.
 - **2026-12-13 — Gate 2 tightened: stop when present, not only when staged** (owner, after Claude Code Check #5a): Claude Code read "would be included" as "fine if I don't stage it" and committed/pushed the other files; Antigravity stopped. To make every agent behave the same, and because an un-ignored `.env` can be committed by accident later, Gate 2 now stops whenever a secret or stray file is present among modified or untracked (not ignored) files. Files covered by `.gitignore` do not trigger it. Requires re-running the validator and Check #5 in **both** agents, plus new Check #5c (ignored `.env` must **not** cause a stop).
 - **2026-12-13 — First Stage 5 Pilot on Windows Desktop with Antigravity** (owner): Started the first pilot on the Windows Desktop with Antigravity (instead of Laptop first, per owner choice) — copied verbatim to `~/.gemini/config/skills/wrap-up-session/SKILL.md` (never-overwrite verified, global rules untouched, live discovery and rollback both tested in fresh sessions before restoring the active copy).
+- **2026-12-24 — Promoted to the v1 `library`** (owner): promoted as tested (`c6b99dab…`, no edits) after live pilots in Antigravity and Claude Code on both Desktop and Laptop.
 
 ### Open
-*(None — spec ready for owner approval before Stage 4: Build.)*
+- **Optional polish (deferred):** move the read-only detached-HEAD check (Gate 1) ahead of the `HANDOFF.md` update in Step 3, so a blocked run leaves no edited file behind. Changes `SKILL.md`, so it needs the validator and affected checks re-run in both agents.
 
 ## 10. Pass/Fail Checks
 Written **before** building:

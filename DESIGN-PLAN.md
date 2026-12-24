@@ -68,6 +68,10 @@
   names target; no Claude Code adapter needed). Spec approved and Stage 4 Checks 1–13 all passed in both Antigravity
   and Claude Code on `skills/github-account-check/SKILL.md` (`A4E5E29B…`); full evidence in
   [specs/skills/github-account-check.md](specs/skills/github-account-check.md). Ready for Stage 5 Pilot approval.
+- **2026-12-24 — `wrap-up-session` and `start-session` promoted to the v1 `library` (owner)**: The first two skills to
+  finish the pipeline (section 3c), promoted exactly as tested (`c6b99dab…` and `510528d8…`). `library` means approved
+  for the v1 rollout; it installs nothing new. How v1 shares the library across machines is still open (section 3c,
+  open question 3), so the existing copies stay in place until then.
 
 ### Open questions (from the 2026-12-08 grill, run in Claude Code on the laptop)
 1. If public: which account owns it? The owner's rule from the same day says public projects go on the brand account, private on the personal one; `claude-global` is already a public repo on the personal account.

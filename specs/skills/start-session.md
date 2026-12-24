@@ -4,12 +4,11 @@
 > **This repo is public:** nothing personal, no private repo names, no emails or tokens.
 
 ## 1. Status
-- **Status:** piloting *(grill finished 2026-12-13; spec written and **approved by the owner** the same day. Stage 4
+- **Status:** library *(**promoted by the owner 2026-12-24**, unchanged at `510528d8…`; grill finished 2026-12-13; spec written and **approved by the owner** the same day. Stage 4
   **COMPLETE 2026-12-14:** Check 1 validator passes (`Valid skill`, exit 0); Claude Code Checks 2–16 & 18 pass;
   Antigravity Checks 2–16, 17 (live account switch + owner-not-logged-in), & 18 all pass. **Stage 5 Pilots ALL
-  CONFIRMED LIVE (2026-12-14):** both Antigravity and Claude Code on both Windows Laptop and Windows Desktop; ready for
-  owner decision to promote to v1 `library`.)*
-- **Created:** 2026-12-13 · **Last updated:** 2026-12-14
+  CONFIRMED LIVE (2026-12-14):** both Antigravity and Claude Code on both Windows Laptop and Windows Desktop.)*
+- **Created:** 2026-12-13 · **Last updated:** 2026-12-24
 
 ## 2. Problem
 Work on one project moves between machines, AI tools and sessions. A new session often starts on a stale local
@@ -148,6 +147,8 @@ Plain, pan-agent instructions (no single agent's tool names):
 - **2026-12-13 — Branch with no upstream** (owner, approving the spec): a local branch that was never pushed has
   nothing to pull, so the skill says "this branch isn't on the remote yet", skips the pull, and still reports.
 - **2026-12-13 — Spec approved** (owner): ready for Stage 4: Build.
+- **2026-12-24 — Promoted to the v1 `library`** (owner): promoted as tested (`510528d8…`, no edits) after live pilots in
+  Antigravity and Claude Code on both Laptop and Desktop.
 
 ### Open
 *(None.)*
